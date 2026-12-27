@@ -14,12 +14,10 @@
       --muted: #93a6bc;
       --accent: #38bdf8;
       --spot: #facc15;
-      --warn: #f59e0b;
       --border: #243347;
     }
 
     * { box-sizing: border-box; }
-
     [hidden] { display: none !important; }
 
     body {
@@ -27,11 +25,11 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.52;
+      line-height: 1.5;
     }
 
     .shell {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 16px auto;
       padding: 0 14px 42px;
     }
@@ -55,11 +53,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .shield {
       width: 40px;
@@ -75,22 +69,8 @@
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      font-size: 1rem;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .brand-title { font-weight: 800; letter-spacing: 0.04em; font-size: 1rem; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
 
     a.ctrl-link, button.ctrl {
       background: var(--panel-2);
@@ -111,122 +91,60 @@
       color: var(--accent);
     }
 
-    .body {
+    .layout {
       padding: 16px;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
       gap: 16px;
+      align-items: start;
     }
 
-    .intro-banner {
-      background: var(--panel-2);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 0.92rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
     }
 
-    .intro-banner strong { color: var(--accent); }
-
-    .focus-card {
+    .stage-card {
+      position: sticky;
+      top: 14px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      display: grid;
-      grid-template-columns: minmax(360px, 1.25fr) minmax(300px, 1fr);
-      gap: 0;
     }
 
-    @media (max-width: 940px) {
-      .focus-card { grid-template-columns: 1fr; }
+    @media (max-width: 980px) {
+      .stage-card { position: static; }
     }
 
-    .zoom-col {
-      display: flex;
-      flex-direction: column;
-      border-right: 1px solid var(--border);
-      background: #05080c;
-    }
-
-    @media (max-width: 940px) {
-      .zoom-col {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-    }
-
-    .zoom-box {
+    .stage-frame {
       position: relative;
-      height: 390px;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #05080c;
       overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
     }
 
-    .zoom-box.dragging { cursor: grabbing; }
-
-    .zoom-box img {
+    .cam-svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
-      transform-origin: var(--ox, 50%) var(--oy, 50%);
-      transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--z, 2.6));
-      transition: transform 0.22s ease-out, filter 0.25s ease;
-      filter: contrast(1.06) saturate(1.08);
-      pointer-events: none;
     }
 
-    .zoom-box.dragging img { transition: none; }
-
-    /* Iluminación dinámica sobre la zona objetivo */
-    .spotlight-mask {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      background: radial-gradient(
-        circle var(--beam, 125px) at var(--lx, 50%) var(--ly, 50%),
-        rgba(250, 204, 21, 0.14) 0%,
-        rgba(56, 189, 248, 0.05) 55%,
-        rgba(4, 8, 14, 0.72) 100%
-      );
+    .cam-img-wrap {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 0 0;
     }
 
-    .zoom-box.lit .spotlight-mask { opacity: 1; }
-
-    .zone-ring {
-      position: absolute;
-      left: var(--zx, 50%);
-      top: var(--zy, 50%);
-      width: var(--zw, 26%);
-      height: var(--zh, 26%);
-      transform: translate(-50%, -50%);
-      border: 2px solid var(--spot);
-      border-radius: 10px;
-      box-shadow:
-        0 0 0 999px rgba(4, 8, 14, 0.48),
-        0 0 24px rgba(250, 204, 21, 0.55),
-        inset 0 0 18px rgba(250, 204, 21, 0.2);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      animation: pulseRing 2.4s ease-in-out infinite;
+    .cam-overlay-wrap {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 0 0;
     }
 
-    .zoom-box.lit .zone-ring { opacity: 1; }
-
-    @keyframes pulseRing {
-      0%, 100% { box-shadow: 0 0 0 999px rgba(4, 8, 14, 0.46), 0 0 18px rgba(250, 204, 21, 0.45); }
-      50% { box-shadow: 0 0 0 999px rgba(4, 8, 14, 0.54), 0 0 32px rgba(56, 189, 248, 0.65); }
+    .spot-shape {
+      fill: none;
+      stroke: var(--spot);
+      stroke-width: 5;
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.85));
     }
 
     .ai-badge {
@@ -241,100 +159,112 @@
       font-size: 0.72rem;
       font-weight: 700;
       pointer-events: none;
-      z-index: 3;
     }
 
-    .focus-tag {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(8, 13, 20, 0.88);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      color: var(--spot);
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .card-bar {
+    .stage-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      padding: 8px 10px;
+      gap: 8px;
+      padding: 10px 12px;
       background: var(--panel);
       border-top: 1px solid var(--border);
+      font-size: 0.82rem;
     }
 
-    .mini-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
+    .active-caption { color: var(--spot); font-weight: 700; }
 
-    .mini-btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
-    .mini-btn:hover, .mini-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .zoom-val {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 44px;
-      text-align: center;
-    }
-
-    .focus-copy {
-      padding: 16px 18px;
+    .findings-col {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: 0.9rem;
     }
 
-    .focus-copy h2 {
-      margin: 0;
-      font-size: 1.02rem;
-      color: var(--accent);
+    .finding-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
     }
 
-    .focus-copy h3 {
-      margin: 4px 0 2px;
+    .finding-item.is-open {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .finding-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
       font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .finding-trigger:hover { color: var(--accent); }
+
+    .finding-badge {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .finding-item.is-open .finding-badge {
+      color: var(--spot);
+      border-color: rgba(250, 204, 21, 0.5);
+    }
+
+    .finding-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .finding-item.is-open .finding-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .finding-inner {
+      overflow: hidden;
+      padding: 0 14px;
+      font-size: 0.88rem;
       color: var(--text);
     }
 
-    .focus-copy p, .focus-copy ul { margin: 0; }
-    .focus-copy ul { padding-left: 18px; }
-    .focus-copy li { margin-bottom: 6px; }
-    .focus-copy li:last-child { margin-bottom: 0; }
+    .finding-item.is-open .finding-inner {
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(36, 51, 71, 0.75);
+    }
+
+    .finding-inner ul { margin: 10px 0 0; padding-left: 18px; }
+    .finding-inner li { margin-bottom: 6px; }
+    .finding-inner p { margin: 10px 0 0; }
 
     .cite-quote {
+      margin-top: 8px;
       background: var(--panel);
       border-left: 3px solid var(--accent);
       border-radius: 6px;
-      padding: 9px 12px;
-      font-size: 0.86rem;
+      padding: 8px 10px;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
     .extra-rules {
+      margin: 0 16px 16px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -343,18 +273,13 @@
 
     .extra-rules h2 {
       margin: 0 0 10px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    .extra-rules ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.9rem;
-    }
-
+    .extra-rules ul { margin: 0; padding-left: 18px; font-size: 0.89rem; }
     .extra-rules li { margin-bottom: 8px; }
 
     .status-bar {
@@ -382,367 +307,216 @@
             <div class="brand-sub">RESOLUCIÓN · EPISODIO 2 · OBSERVACIÓN PREVIA ANTES DE ENTRAR</div>
           </div>
         </div>
-        <div class="nav-actions">
-          <button type="button" class="ctrl active" id="btnAllSpot">Iluminación dinámica: ON</button>
-          <button type="button" class="ctrl" id="btnAllTorch">Modo linterna cursor</button>
-          <a class="ctrl-link" href="./episodio2.html">← Volver al Episodio 2</a>
-        </div>
+        <a class="ctrl-link" href="./episodio2.html">← Volver al Episodio 2</a>
       </header>
 
-      <div class="body">
-        <div class="intro-banner">
-          <div>
-            <strong>Criterio de resolución (parte 1):</strong> Observación exterior antes de entrar. Arrastra dentro de cada visor para recorrer detalles o activa <strong>Modo linterna cursor</strong> para iluminar con el puntero.
+      <div class="layout">
+        <div class="stage-card">
+          <div class="stage-frame">
+            <svg id="camSvg" class="cam-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet" aria-label="Visor de inspección de terraza">
+              <defs>
+                <mask id="spotMask">
+                  <rect x="0" y="0" width="1200" height="900" fill="white" />
+                  <g id="maskHoles"></g>
+                </mask>
+              </defs>
+
+              <g id="camTransform">
+                <image href="./terraza.jpg" x="0" y="0" width="1200" height="900" preserveAspectRatio="xMidYMid slice" />
+                <rect x="0" y="0" width="1200" height="900" fill="rgba(4, 8, 14, 0.62)" mask="url(#spotMask)" />
+                <g id="spotHighlights"></g>
+              </g>
+            </svg>
+            <span class="ai-badge">(generada por IA)</span>
+          </div>
+          <div class="stage-bar">
+            <span class="active-caption" id="activeCaption">Plano general · Pulsa una infracción</span>
+            <button type="button" class="ctrl" id="btnOverview">Vista general</button>
           </div>
         </div>
 
-        <!-- 1. Fachada y zaguán -->
-        <article class="focus-card" data-ox="20%" data-oy="56%" data-z="2.7" data-zx="38%" data-zy="56%" data-zw="34%" data-zh="32%">
-          <div class="zoom-col">
-            <div class="zoom-box lit">
-              <img src="./terraza.jpg" alt="Terraza sobrepasando fachada y frente a zaguán (generada por IA)" />
-              <div class="spotlight-mask"></div>
-              <div class="zone-ring"></div>
-              <span class="ai-badge">(generada por IA)</span>
-              <span class="focus-tag">Fachada y zaguán</span>
-            </div>
-            <div class="card-bar">
-              <div class="mini-controls">
-                <button type="button" class="mini-btn js-zoom-out">−</button>
-                <span class="zoom-val js-zoom-val">270%</span>
-                <button type="button" class="mini-btn js-zoom-in">+</button>
-                <button type="button" class="mini-btn js-reset">Centrar</button>
-              </div>
-              <div class="mini-controls">
-                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
-                <button type="button" class="mini-btn js-overview">General</button>
-              </div>
-            </div>
-          </div>
-          <div class="focus-copy">
-            <h2>1. Exceso sobre fachada y frente a zaguán (Art. 57)</h2>
-            <h3>¿Cuándo es legal y cuándo hay infracción? (Art. 57)</h3>
-            <ul>
-              <li><strong>Prohibición general:</strong> No se pueden instalar terrazas que obstaculicen el acceso a viviendas.</li>
-              <li><strong>Excepción frente a zaguanes (Art. 57.2):</strong> Únicamente puede autorizarse frente a un zaguán si la acera tiene una anchura superior a 4,5 metros y existe conformidad previa de la Comunidad de Propietarios (firmada por su presidencia o representación legal).</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 2. Pavimento podotáctil -->
-        <article class="focus-card" data-ox="73%" data-oy="80%" data-z="2.9" data-zx="68%" data-zy="78%" data-zw="42%" data-zh="28%">
-          <div class="zoom-col">
-            <div class="zoom-box lit">
-              <img src="./terraza.jpg" alt="Ocupación sobre pavimento podotáctil amarillento (generada por IA)" />
-              <div class="spotlight-mask"></div>
-              <div class="zone-ring"></div>
-              <span class="ai-badge">(generada por IA)</span>
-              <span class="focus-tag">Pavimento podotáctil</span>
-            </div>
-            <div class="card-bar">
-              <div class="mini-controls">
-                <button type="button" class="mini-btn js-zoom-out">−</button>
-                <span class="zoom-val js-zoom-val">290%</span>
-                <button type="button" class="mini-btn js-zoom-in">+</button>
-                <button type="button" class="mini-btn js-reset">Centrar</button>
-              </div>
-              <div class="mini-controls">
-                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
-                <button type="button" class="mini-btn js-overview">General</button>
-              </div>
-            </div>
-          </div>
-          <div class="focus-copy">
-            <h2>2. Invasión de acera y pavimento podotáctil</h2>
-            <p>Colocar una terraza invadiendo la parte de la acera destinada a personas con movilidad reducida (el itinerario peatonal accesible junto a fachada o los pavimentos podotáctiles) vulnera expresamente ambas ordenanzas municipales:</p>
-            <ul>
-              <li><strong>Ordenanza de Ocupación del Dominio Público Municipal:</strong> El art. 57.1 obliga a dejar libre en todo caso el pavimento señalizador previsto en la normativa de accesibilidad, y los arts. 62.2, 62.3 y 63.2 exigen respetar siempre la banda libre peatonal desde la fachada (1,50 m con carácter general, o 2,00 m en aceras de más de 4,50 m) cumpliendo las exigencias de accesibilidad.</li>
-              <li><strong>Ordenanza de Movilidad de València:</strong> El art. 27.3 prohíbe ubicar cualquier objeto que obstaculice el tránsito peatonal, especialmente cuando afecte a personas con movilidad reducida en el itinerario peatonal accesible junto a la línea de fachada, y en particular sobre pavimentos podotáctiles; el art. 28.2 reitera que dicha anchura debe quedar libre de terrazas de bares.</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 3. Estufas exteriores -->
-        <article class="focus-card" data-ox="46%" data-oy="52%" data-z="2.8" data-zx="52%" data-zy="52%" data-zw="36%" data-zh="34%">
-          <div class="zoom-col">
-            <div class="zoom-box lit">
-              <img src="./terraza.jpg" alt="Estufas exteriores en la terraza (generada por IA)" />
-              <div class="spotlight-mask"></div>
-              <div class="zone-ring"></div>
-              <span class="ai-badge">(generada por IA)</span>
-              <span class="focus-tag">Estufas exteriores</span>
-            </div>
-            <div class="card-bar">
-              <div class="mini-controls">
-                <button type="button" class="mini-btn js-zoom-out">−</button>
-                <span class="zoom-val js-zoom-val">280%</span>
-                <button type="button" class="mini-btn js-zoom-in">+</button>
-                <button type="button" class="mini-btn js-reset">Centrar</button>
-              </div>
-              <div class="mini-controls">
-                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
-                <button type="button" class="mini-btn js-overview">General</button>
-              </div>
-            </div>
-          </div>
-          <div class="focus-copy">
-            <h2>3. Cómo deben estar las estufas exteriores (Art. 54)</h2>
-            <ul>
-              <li><strong>Autorización expresa y ubicación en zona acotada:</strong> Deben constar expresamente en la resolución municipal de la terraza, estar debidamente homologadas (certificado CE) y colocarse dentro de la superficie acotada de la terraza (nunca en la banda libre peatonal junto a la fachada). Además, deben cumplirse las instrucciones de seguridad y mantenimiento del fabricante.</li>
-              <li><strong>Condiciones específicas si son de gas propano (Art. 54.3):</strong>
+        <div class="findings-col" id="findingsList">
+          <!-- 1. Fachada y zaguán -->
+          <article class="finding-item" data-view="120,250,520,460" data-caption="1. Fachada y zaguán (Art. 57)" data-spots='[{"x":210,"y":360,"w":155,"h":240}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>1. Fachada y zaguán (Art. 57)</span>
+              <span class="finding-badge">Explicar</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
                 <ul>
-                  <li><strong>Distancia mínima de 2 metros:</strong> Está prohibido instalarlas a menos de 2 metros de la fachada de ningún inmueble, así como de árboles, setos o elementos del mobiliario urbano.</li>
-                  <li><strong>Carcasa de protección:</strong> La estructura debe llevar una carcasa que impida manipular los elementos que contienen el gas propano.</li>
-                  <li><strong>Proporción máxima:</strong> Como máximo 1 estufa por cada 4 mesas.</li>
-                  <li><strong>Retirada diaria:</strong> Deben retirarse del dominio público al finalizar el horario autorizado, igual que el resto del mobiliario.</li>
-                  <li><strong>Extintores:</strong> El local debe contar con extintores de polvo ABC (eficacia 21A 113B) en lugar fácilmente accesible.</li>
+                  <li><strong>Prohibición general:</strong> No se pueden instalar terrazas que obstaculicen el acceso a viviendas.</li>
+                  <li><strong>Excepción frente a zaguanes (Art. 57.2):</strong> Únicamente puede autorizarse frente a un zaguán si la acera tiene una anchura superior a 4,5 metros y existe conformidad previa de la Comunidad de Propietarios (firmada por su presidencia o representación legal).</li>
                 </ul>
-              </li>
-            </ul>
-          </div>
-        </article>
+              </div>
+            </div>
+          </article>
 
-        <!-- 4. Puerta y exposición -->
-        <article class="focus-card" data-ox="57%" data-oy="45%" data-z="3.2" data-zx="56%" data-zy="46%" data-zw="24%" data-zh="28%">
-          <div class="zoom-col">
-            <div class="zoom-box lit">
-              <img src="./terraza.jpg" alt="Puerta de acceso sin carteles de autorización ni plano (generada por IA)" />
-              <div class="spotlight-mask"></div>
-              <div class="zone-ring"></div>
-              <span class="ai-badge">(generada por IA)</span>
-              <span class="focus-tag">Puerta y exposición</span>
-            </div>
-            <div class="card-bar">
-              <div class="mini-controls">
-                <button type="button" class="mini-btn js-zoom-out">−</button>
-                <span class="zoom-val js-zoom-val">320%</span>
-                <button type="button" class="mini-btn js-zoom-in">+</button>
-                <button type="button" class="mini-btn js-reset">Centrar</button>
-              </div>
-              <div class="mini-controls">
-                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
-                <button type="button" class="mini-btn js-overview">General</button>
+          <!-- 2. Pavimento podotáctil -->
+          <article class="finding-item" data-view="560,520,620,360" data-caption="2. Acera y pavimento podotáctil" data-spots='[{"x":645,"y":610,"w":490,"h":215}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>2. Acera y pavimento podotáctil</span>
+              <span class="finding-badge">Explicar</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <p>Invadir con una terraza el itinerario peatonal accesible o los pavimentos podotáctiles vulnera ambas ordenanzas:</p>
+                <ul>
+                  <li><strong>Ordenanza de Ocupación:</strong> Art. 57.1 (pavimento señalizador libre) y arts. 62.2, 62.3 y 63.2 (banda libre desde fachada: 1,50 m general o 2,00 m en aceras &gt; 4,50 m).</li>
+                  <li><strong>Ordenanza de Movilidad de València:</strong> Art. 27.3 y art. 28.2 (prohibición de obstaculizar el tránsito peatonal y pavimentos podotáctiles).</li>
+                </ul>
               </div>
             </div>
-          </div>
-          <div class="focus-copy">
-            <h2>4. Exposición de autorización y plano en puerta</h2>
-            <p>No exponer en lugar visible desde el exterior tanto la autorización de la terraza como su plano constituye una infracción administrativa LEVE de la Ordenanza Reguladora de la Ocupación del Dominio Público Municipal de València.</p>
-            <h3>Preceptos infringidos y sanción</h3>
-            <ul>
-              <li><strong>Obligación de exposición:</strong> La autorización debe ir acompañada del plano con la superficie grafiada y exhibirse conjuntamente en el establecimiento en un lugar visible desde el exterior.</li>
-              <li><strong>Infracción — LEVE (Art. 294.2.c):</strong>
-                <div class="cite-quote">«La falta de exposición en lugar visible para usuarios, vecinos o agentes de la autoridad, del documento de autorización o concesión de la ocupación del dominio público o espacios privados de uso público (...); y, en el caso de las terrazas, la exposición del documento y el plano de la superficie autorizada se realizará conforme a los términos previstos en el artículo 47.3 y 74.1 de esta ordenanza».</div>
-              </li>
-              <li><strong>Cuantía (Art. 296.c):</strong> Multa de hasta 750 €.</li>
-            </ul>
-          </div>
-        </article>
+          </article>
 
-        <!-- 5. Camarero -->
-        <article class="focus-card" data-ox="64%" data-oy="53%" data-z="3.6" data-zx="58%" data-zy="54%" data-zw="20%" data-zh="28%">
-          <div class="zoom-col">
-            <div class="zoom-box lit">
-              <img src="./terraza.jpg" alt="Camarero sirviendo copas en bandeja (generada por IA)" />
-              <div class="spotlight-mask"></div>
-              <div class="zone-ring"></div>
-              <span class="ai-badge">(generada por IA)</span>
-              <span class="focus-tag">Camarero y servicio</span>
-            </div>
-            <div class="card-bar">
-              <div class="mini-controls">
-                <button type="button" class="mini-btn js-zoom-out">−</button>
-                <span class="zoom-val js-zoom-val">360%</span>
-                <button type="button" class="mini-btn js-zoom-in">+</button>
-                <button type="button" class="mini-btn js-reset">Centrar</button>
-              </div>
-              <div class="mini-controls">
-                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
-                <button type="button" class="mini-btn js-overview">General</button>
+          <!-- 3. Estufas exteriores (AMBAS iluminadas y encuadradas) -->
+          <article class="finding-item" data-view="330,300,820,420" data-caption="3. Estufas exteriores (Art. 54) · Doble foco" data-spots='[{"x":530,"y":365,"w":115,"h":265},{"x":985,"y":365,"w":115,"h":265}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>3. Estufas exteriores (Art. 54)</span>
+              <span class="finding-badge">Ambas</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <ul>
+                  <li><strong>Autorización y ubicación:</strong> Resolución expresa, certificado CE y dentro de la zona acotada (nunca en banda libre peatonal).</li>
+                  <li><strong>Gas propano (Art. 54.3):</strong> Mínimo 2 m a fachada/mobiliario urbano, carcasa protectora, máximo 1 estufa por cada 4 mesas, retirada diaria y extintores ABC (21A 113B).</li>
+                </ul>
               </div>
             </div>
-          </div>
-          <div class="focus-copy">
-            <h2>5. Servicio de consumiciones fuera de horario</h2>
-            <p>Sigue sirviendo copas, no vale la excusa de que está en horario de «desalojo», que también estaría superado.</p>
-          </div>
-        </article>
+          </article>
 
-        <!-- 6. Mesa pegada a fachada -->
-        <article class="focus-card" data-ox="72%" data-oy="62%" data-z="3.5" data-zx="56%" data-zy="62%" data-zw="28%" data-zh="26%">
-          <div class="zoom-col">
-            <div class="zoom-box lit">
-              <img src="./terraza.jpg" alt="Mesa pegada a fachada con una chica y un señor con barba (generada por IA)" />
-              <div class="spotlight-mask"></div>
-              <div class="zone-ring"></div>
-              <span class="ai-badge">(generada por IA)</span>
-              <span class="focus-tag">Mesa junto a fachada</span>
-            </div>
-            <div class="card-bar">
-              <div class="mini-controls">
-                <button type="button" class="mini-btn js-zoom-out">−</button>
-                <span class="zoom-val js-zoom-val">350%</span>
-                <button type="button" class="mini-btn js-zoom-in">+</button>
-                <button type="button" class="mini-btn js-reset">Centrar</button>
-              </div>
-              <div class="mini-controls">
-                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
-                <button type="button" class="mini-btn js-overview">General</button>
+          <!-- 4. Puerta y exposición -->
+          <article class="finding-item" data-view="560,240,260,340" data-caption="4. Puerta · Falta de exposición (Art. 294.2.c)" data-spots='[{"x":615,"y":285,"w":155,"h":265}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>4. Puerta · Autorización y plano</span>
+              <span class="finding-badge">Leve</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <p>No exponer en lugar visible desde el exterior la autorización y el plano es infracción <strong>LEVE (Art. 294.2.c)</strong>, multa de hasta <strong>750 € (Art. 296.c)</strong>.</p>
+                <div class="cite-quote">Arts. 47.3 y 74.1: exhibición conjunta del documento de autorización y del plano con la superficie grafiada.</div>
               </div>
             </div>
-          </div>
-          <div class="focus-copy">
-            <h2>6. Banda libre peatonal junto a fachada</h2>
-            <p><strong>Comprobar y explicar esto:</strong> En aceras anchas (anchura superior a 4,50 metros), la terraza debe separarse de la fachada dejando una banda libre peatonal mínima de 2,00 metros medidos desde la línea de fachada, cumpliendo además con las exigencias de accesibilidad.</p>
-          </div>
-        </article>
+          </article>
 
-        <!-- Reglas complementarias -->
-        <section class="extra-rules" aria-label="Reglas complementarias y excepciones a comprobar in situ">
-          <h2>Reglas complementarias y excepciones a comprobar in situ</h2>
-          <ul>
-            <li><strong>Regla general (aceras de hasta 4,50 m):</strong> La banda libre peatonal mínima desde la fachada es de 1,50 metros, manteniendo además un mínimo de 0,50 metros respecto al bordillo.</li>
-            <li><strong>Distrito de Ciutat Vella (Art. 66.2):</strong> La banda libre peatonal mínima general del art. 62.2 se reduce a 1,20 metros.</li>
-            <li><strong>Ocupaciones reducidas especiales (Art. 63):</strong> Si por las características de la acera el local no puede obtener autorización ordinaria, puede tener autorizadas hasta 4 mesas altas (con 2 sillas o taburetes cada una) adosadas a fachada ocupando como máximo 0,50 metros desde esta, siempre que quede una banda libre de 1,50 metros hasta el bordillo y con elementos separadores.</li>
-          </ul>
-        </section>
+          <!-- 5. Camarero -->
+          <article class="finding-item" data-view="650,350,260,300" data-caption="5. Camarero sirviendo fuera de horario" data-spots='[{"x":715,"y":410,"w":115,"h":215}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>5. Camarero · Servicio fuera de hora</span>
+              <span class="finding-badge">Art. 45</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <p>Sigue sirviendo copas; no vale la excusa de que está en horario de «desalojo», que también estaría superado.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Mesa pegada a fachada -->
+          <article class="finding-item" data-view="720,410,340,280" data-caption="6. Mesa pegada a fachada · Banda libre" data-spots='[{"x":775,"y":475,"w":220,"h":165}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>6. Mesa pegada a fachada</span>
+              <span class="finding-badge">2,00 m</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <p>En aceras anchas (&gt; 4,50 m), debe respetarse una banda libre peatonal mínima de <strong>2,00 m</strong> desde la línea de fachada, además de la accesibilidad.</p>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
+
+      <section class="extra-rules" aria-label="Reglas complementarias y excepciones a comprobar in situ">
+        <h2>Reglas complementarias y excepciones a comprobar in situ</h2>
+        <ul>
+          <li><strong>Regla general (aceras de hasta 4,50 m):</strong> Banda libre peatonal mínima de 1,50 m desde fachada y 0,50 m respecto al bordillo.</li>
+          <li><strong>Ciutat Vella (Art. 66.2):</strong> Banda libre mínima general reducida a 1,20 m.</li>
+          <li><strong>Ocupaciones reducidas especiales (Art. 63):</strong> Hasta 4 mesas altas (2 sillas/taburetes) adosadas a fachada (máx. 0,50 m), con 1,50 m libres al bordillo y separadores.</li>
+        </ul>
+      </section>
 
       <footer class="status-bar">
         <span>Resolución · Parte 1 · Lobo 40</span>
-        <span>Imágenes de referencia: ./terraza.jpg (generada por IA)</span>
+        <span>Referencia visual: ./terraza.jpg (generada por IA)</span>
       </footer>
     </section>
   </div>
 
   <script>
-    const cards = [...document.querySelectorAll('.focus-card')];
-    const btnAllSpot = document.getElementById('btnAllSpot');
-    const btnAllTorch = document.getElementById('btnAllTorch');
-    let torchMode = false;
-    let allSpotOn = true;
+    const camTransform = document.getElementById('camTransform');
+    const maskHoles = document.getElementById('maskHoles');
+    const spotHighlights = document.getElementById('spotHighlights');
+    const activeCaption = document.getElementById('activeCaption');
+    const btnOverview = document.getElementById('btnOverview');
+    const items = [...document.querySelectorAll('.finding-item')];
 
-    const controllers = cards.map(card => {
-      const box = card.querySelector('.zoom-box');
-      const valEl = card.querySelector('.js-zoom-val');
-      const btnIn = card.querySelector('.js-zoom-in');
-      const btnOut = card.querySelector('.js-zoom-out');
-      const btnReset = card.querySelector('.js-reset');
-      const btnSpot = card.querySelector('.js-spot');
-      const btnOverview = card.querySelector('.js-overview');
+    const VW = 1200;
+    const VH = 900;
 
-      const baseZ = parseFloat(card.dataset.z || '2.8');
-      const ox = card.dataset.ox || '50%';
-      const oy = card.dataset.oy || '50%';
+    function setCamera(viewBoxStr, spots, caption) {
+      const [vx, vy, vw, vh] = viewBoxStr.split(',').map(Number);
+      const scale = Math.min(VW / vw, VH / vh);
+      const tx = (VW - vw * scale) / 2 - vx * scale;
+      const ty = (VH - vh * scale) / 2 - vy * scale;
+      camTransform.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
 
-      box.style.setProperty('--ox', ox);
-      box.style.setProperty('--oy', oy);
-      box.style.setProperty('--zx', card.dataset.zx || '50%');
-      box.style.setProperty('--zy', card.dataset.zy || '50%');
-      box.style.setProperty('--zw', card.dataset.zw || '28%');
-      box.style.setProperty('--zh', card.dataset.zh || '28%');
-      box.style.setProperty('--lx', '50%');
-      box.style.setProperty('--ly', '50%');
+      maskHoles.innerHTML = '';
+      spotHighlights.innerHTML = '';
 
-      let z = baseZ;
-      let px = 0;
-      let py = 0;
-      let dragging = false;
-      let sx = 0;
-      let sy = 0;
+      (spots || []).forEach(s => {
+        const hole = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        hole.setAttribute('x', s.x);
+        hole.setAttribute('y', s.y);
+        hole.setAttribute('width', s.w);
+        hole.setAttribute('height', s.h);
+        hole.setAttribute('rx', 14);
+        hole.setAttribute('fill', 'black');
+        maskHoles.appendChild(hole);
 
-      function render() {
-        box.style.setProperty('--z', String(z));
-        box.style.setProperty('--px', `${px}px`);
-        box.style.setProperty('--py', `${py}px`);
-        valEl.textContent = `${Math.round(z * 100)}%`;
-      }
-
-      function setSpot(on) {
-        box.classList.toggle('lit', on);
-        btnSpot.classList.toggle('active', on);
-      }
-
-      render();
-
-      btnIn.addEventListener('click', () => { z = Math.min(6, +(z + 0.45).toFixed(2)); render(); });
-      btnOut.addEventListener('click', () => { z = Math.max(1, +(z - 0.45).toFixed(2)); render(); });
-      btnReset.addEventListener('click', () => {
-        z = baseZ; px = 0; py = 0;
-        btnOverview.classList.remove('active');
-        render();
+        const ring = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        ring.setAttribute('x', s.x);
+        ring.setAttribute('y', s.y);
+        ring.setAttribute('width', s.w);
+        ring.setAttribute('height', s.h);
+        ring.setAttribute('rx', 14);
+        ring.setAttribute('class', 'spot-shape');
+        spotHighlights.appendChild(ring);
       });
 
-      btnSpot.addEventListener('click', () => setSpot(!box.classList.contains('lit')));
+      activeCaption.textContent = caption;
+    }
 
-      btnOverview.addEventListener('click', () => {
-        const general = z <= 1.05 && px === 0 && py === 0;
-        if (general) {
-          z = baseZ;
-          btnOverview.classList.remove('active');
-        } else {
-          z = 1; px = 0; py = 0;
-          btnOverview.classList.add('active');
-        }
-        render();
+    function showOverview() {
+      items.forEach(it => {
+        it.classList.remove('is-open');
+        it.querySelector('.finding-trigger').setAttribute('aria-expanded', 'false');
       });
+      setCamera('0,0,1200,900', [], 'Plano general · Pulsa una infracción');
+      btnOverview.classList.add('active');
+    }
 
-      box.addEventListener('pointerdown', e => {
-        dragging = true;
-        box.classList.add('dragging');
-        sx = e.clientX - px;
-        sy = e.clientY - py;
-        box.setPointerCapture(e.pointerId);
-      });
-
-      box.addEventListener('pointermove', e => {
-        const rect = box.getBoundingClientRect();
-        if (torchMode) {
-          const lx = ((e.clientX - rect.left) / rect.width) * 100;
-          const ly = ((e.clientY - rect.top) / rect.height) * 100;
-          box.style.setProperty('--lx', `${lx.toFixed(1)}%`);
-          box.style.setProperty('--ly', `${ly.toFixed(1)}%`);
-          box.style.setProperty('--beam', '110px');
-          box.classList.add('lit');
-        }
-        if (!dragging) return;
-        px = Math.max(-220, Math.min(220, e.clientX - sx));
-        py = Math.max(-180, Math.min(180, e.clientY - sy));
-        render();
-      });
-
-      const stop = () => { dragging = false; box.classList.remove('dragging'); };
-      box.addEventListener('pointerup', stop);
-      box.addEventListener('pointercancel', stop);
-
-      box.addEventListener('wheel', e => {
-        e.preventDefault();
-        z = Math.min(6, Math.max(1, +(z + (e.deltaY < 0 ? 0.35 : -0.35)).toFixed(2)));
-        render();
-      }, { passive: false });
-
-      return { setSpot };
-    });
-
-    btnAllSpot.addEventListener('click', () => {
-      allSpotOn = !allSpotOn;
-      controllers.forEach(c => c.setSpot(allSpotOn));
-      btnAllSpot.classList.toggle('active', allSpotOn);
-      btnAllSpot.textContent = allSpotOn ? 'Iluminación dinámica: ON' : 'Iluminación dinámica: OFF';
-    });
-
-    btnAllTorch.addEventListener('click', () => {
-      torchMode = !torchMode;
-      btnAllTorch.classList.toggle('active', torchMode);
-      btnAllTorch.textContent = torchMode ? 'Modo linterna cursor: ON' : 'Modo linterna cursor';
-      if (!torchMode) {
-        cards.forEach(card => {
-          const box = card.querySelector('.zoom-box');
-          box.style.removeProperty('--beam');
-          box.classList.toggle('lit', allSpotOn);
+    items.forEach(item => {
+      const btn = item.querySelector('.finding-trigger');
+      btn.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
+        items.forEach(it => {
+          it.classList.remove('is-open');
+          it.querySelector('.finding-trigger').setAttribute('aria-expanded', 'false');
         });
-      }
+        if (willOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          btnOverview.classList.remove('active');
+          setCamera(item.dataset.view, JSON.parse(item.dataset.spots || '[]'), item.dataset.caption);
+        } else {
+          showOverview();
+        }
+      });
     });
+
+    btnOverview.addEventListener('click', showOverview);
+    showOverview();
   </script>
 </body>
 </html>

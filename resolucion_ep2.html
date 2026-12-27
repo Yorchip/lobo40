@@ -13,6 +13,7 @@
       --text: #e6edf5;
       --muted: #93a6bc;
       --accent: #38bdf8;
+      --spot: #facc15;
       --warn: #f59e0b;
       --border: #243347;
     }
@@ -30,9 +31,9 @@
     }
 
     .shell {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 16px auto;
-      padding: 0 14px 40px;
+      padding: 0 14px 42px;
     }
 
     .console {
@@ -123,6 +124,11 @@
       border-radius: 10px;
       padding: 14px 16px;
       font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     .intro-banner strong { color: var(--accent); }
@@ -133,69 +139,165 @@
       border-radius: 12px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: minmax(300px, 1.05fr) minmax(320px, 1.25fr);
+      grid-template-columns: minmax(360px, 1.25fr) minmax(300px, 1fr);
       gap: 0;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 940px) {
       .focus-card { grid-template-columns: 1fr; }
     }
 
-    .zoom-box {
-      position: relative;
-      min-height: 300px;
-      height: 100%;
-      overflow: hidden;
-      background: #05080c;
+    .zoom-col {
+      display: flex;
+      flex-direction: column;
       border-right: 1px solid var(--border);
+      background: #05080c;
     }
 
-    @media (max-width: 900px) {
-      .zoom-box {
-        min-height: 260px;
+    @media (max-width: 940px) {
+      .zoom-col {
         border-right: none;
         border-bottom: 1px solid var(--border);
       }
     }
 
+    .zoom-box {
+      position: relative;
+      height: 390px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .zoom-box.dragging { cursor: grabbing; }
+
     .zoom-box img {
       width: 100%;
       height: 100%;
-      min-height: 300px;
       object-fit: cover;
       display: block;
       transform-origin: var(--ox, 50%) var(--oy, 50%);
-      transform: scale(var(--z, 1));
-      transition: transform 0.25s ease;
+      transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--z, 2.6));
+      transition: transform 0.22s ease-out, filter 0.25s ease;
+      filter: contrast(1.06) saturate(1.08);
+      pointer-events: none;
+    }
+
+    .zoom-box.dragging img { transition: none; }
+
+    /* Iluminación dinámica sobre la zona objetivo */
+    .spotlight-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        circle var(--beam, 125px) at var(--lx, 50%) var(--ly, 50%),
+        rgba(250, 204, 21, 0.14) 0%,
+        rgba(56, 189, 248, 0.05) 55%,
+        rgba(4, 8, 14, 0.72) 100%
+      );
+    }
+
+    .zoom-box.lit .spotlight-mask { opacity: 1; }
+
+    .zone-ring {
+      position: absolute;
+      left: var(--zx, 50%);
+      top: var(--zy, 50%);
+      width: var(--zw, 26%);
+      height: var(--zh, 26%);
+      transform: translate(-50%, -50%);
+      border: 2px solid var(--spot);
+      border-radius: 10px;
+      box-shadow:
+        0 0 0 999px rgba(4, 8, 14, 0.48),
+        0 0 24px rgba(250, 204, 21, 0.55),
+        inset 0 0 18px rgba(250, 204, 21, 0.2);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      animation: pulseRing 2.4s ease-in-out infinite;
+    }
+
+    .zoom-box.lit .zone-ring { opacity: 1; }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 999px rgba(4, 8, 14, 0.46), 0 0 18px rgba(250, 204, 21, 0.45); }
+      50% { box-shadow: 0 0 0 999px rgba(4, 8, 14, 0.54), 0 0 32px rgba(56, 189, 248, 0.65); }
     }
 
     .ai-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(8, 13, 20, 0.86);
+      background: rgba(8, 13, 20, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.45);
       color: #e2e8f0;
       padding: 4px 8px;
       border-radius: 6px;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
       pointer-events: none;
+      z-index: 3;
     }
 
     .focus-tag {
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(8, 13, 20, 0.86);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--accent);
+      background: rgba(8, 13, 20, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: var(--spot);
       padding: 4px 9px;
       border-radius: 6px;
       font-size: 0.74rem;
       font-weight: 700;
       pointer-events: none;
+      z-index: 3;
+    }
+
+    .card-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .mini-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover, .mini-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .zoom-val {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+      text-align: center;
     }
 
     .focus-copy {
@@ -218,18 +320,9 @@
       color: var(--text);
     }
 
-    .focus-copy p, .focus-copy ul {
-      margin: 0;
-    }
-
-    .focus-copy ul {
-      padding-left: 18px;
-    }
-
-    .focus-copy li {
-      margin-bottom: 6px;
-    }
-
+    .focus-copy p, .focus-copy ul { margin: 0; }
+    .focus-copy ul { padding-left: 18px; }
+    .focus-copy li { margin-bottom: 6px; }
     .focus-copy li:last-child { margin-bottom: 0; }
 
     .cite-quote {
@@ -290,22 +383,41 @@
           </div>
         </div>
         <div class="nav-actions">
-          <button type="button" class="ctrl active" id="btnToggleZoom">Zoom activo</button>
+          <button type="button" class="ctrl active" id="btnAllSpot">Iluminación dinámica: ON</button>
+          <button type="button" class="ctrl" id="btnAllTorch">Modo linterna cursor</button>
           <a class="ctrl-link" href="./episodio2.html">← Volver al Episodio 2</a>
         </div>
       </header>
 
       <div class="body">
         <div class="intro-banner">
-          <strong>Criterio de resolución (parte 1):</strong> Antes siquiera de acceder al interior del establecimiento, la observación exterior desde la vía pública ya permite detectar indicios y posibles infracciones en materia de ocupación de dominio público, accesibilidad, seguridad de elementos térmicos, exposición documental y actividad.
+          <div>
+            <strong>Criterio de resolución (parte 1):</strong> Observación exterior antes de entrar. Arrastra dentro de cada visor para recorrer detalles o activa <strong>Modo linterna cursor</strong> para iluminar con el puntero.
+          </div>
         </div>
 
         <!-- 1. Fachada y zaguán -->
-        <article class="focus-card" style="--ox: 22%; --oy: 58%; --z: 1.9;">
-          <div class="zoom-box">
-            <img src="./terraza.jpg" alt="Terraza sobrepasando fachada y frente a zaguán (generada por IA)" />
-            <span class="ai-badge">(generada por IA)</span>
-            <span class="focus-tag">Zoom · Fachada y zaguán</span>
+        <article class="focus-card" data-ox="20%" data-oy="56%" data-z="2.7" data-zx="38%" data-zy="56%" data-zw="34%" data-zh="32%">
+          <div class="zoom-col">
+            <div class="zoom-box lit">
+              <img src="./terraza.jpg" alt="Terraza sobrepasando fachada y frente a zaguán (generada por IA)" />
+              <div class="spotlight-mask"></div>
+              <div class="zone-ring"></div>
+              <span class="ai-badge">(generada por IA)</span>
+              <span class="focus-tag">Fachada y zaguán</span>
+            </div>
+            <div class="card-bar">
+              <div class="mini-controls">
+                <button type="button" class="mini-btn js-zoom-out">−</button>
+                <span class="zoom-val js-zoom-val">270%</span>
+                <button type="button" class="mini-btn js-zoom-in">+</button>
+                <button type="button" class="mini-btn js-reset">Centrar</button>
+              </div>
+              <div class="mini-controls">
+                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
+                <button type="button" class="mini-btn js-overview">General</button>
+              </div>
+            </div>
           </div>
           <div class="focus-copy">
             <h2>1. Exceso sobre fachada y frente a zaguán (Art. 57)</h2>
@@ -317,12 +429,28 @@
           </div>
         </article>
 
-        <!-- 2. Pavimento podotáctil y movilidad reducida -->
-        <article class="focus-card" style="--ox: 74%; --oy: 78%; --z: 2.1;">
-          <div class="zoom-box">
-            <img src="./terraza.jpg" alt="Ocupación sobre pavimento podotáctil amarillento (generada por IA)" />
-            <span class="ai-badge">(generada por IA)</span>
-            <span class="focus-tag">Zoom · Pavimento podotáctil</span>
+        <!-- 2. Pavimento podotáctil -->
+        <article class="focus-card" data-ox="73%" data-oy="80%" data-z="2.9" data-zx="68%" data-zy="78%" data-zw="42%" data-zh="28%">
+          <div class="zoom-col">
+            <div class="zoom-box lit">
+              <img src="./terraza.jpg" alt="Ocupación sobre pavimento podotáctil amarillento (generada por IA)" />
+              <div class="spotlight-mask"></div>
+              <div class="zone-ring"></div>
+              <span class="ai-badge">(generada por IA)</span>
+              <span class="focus-tag">Pavimento podotáctil</span>
+            </div>
+            <div class="card-bar">
+              <div class="mini-controls">
+                <button type="button" class="mini-btn js-zoom-out">−</button>
+                <span class="zoom-val js-zoom-val">290%</span>
+                <button type="button" class="mini-btn js-zoom-in">+</button>
+                <button type="button" class="mini-btn js-reset">Centrar</button>
+              </div>
+              <div class="mini-controls">
+                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
+                <button type="button" class="mini-btn js-overview">General</button>
+              </div>
+            </div>
           </div>
           <div class="focus-copy">
             <h2>2. Invasión de acera y pavimento podotáctil</h2>
@@ -335,11 +463,27 @@
         </article>
 
         <!-- 3. Estufas exteriores -->
-        <article class="focus-card" style="--ox: 46%; --oy: 52%; --z: 2.0;">
-          <div class="zoom-box">
-            <img src="./terraza.jpg" alt="Estufas exteriores en la terraza (generada por IA)" />
-            <span class="ai-badge">(generada por IA)</span>
-            <span class="focus-tag">Zoom · Estufas exteriores</span>
+        <article class="focus-card" data-ox="46%" data-oy="52%" data-z="2.8" data-zx="52%" data-zy="52%" data-zw="36%" data-zh="34%">
+          <div class="zoom-col">
+            <div class="zoom-box lit">
+              <img src="./terraza.jpg" alt="Estufas exteriores en la terraza (generada por IA)" />
+              <div class="spotlight-mask"></div>
+              <div class="zone-ring"></div>
+              <span class="ai-badge">(generada por IA)</span>
+              <span class="focus-tag">Estufas exteriores</span>
+            </div>
+            <div class="card-bar">
+              <div class="mini-controls">
+                <button type="button" class="mini-btn js-zoom-out">−</button>
+                <span class="zoom-val js-zoom-val">280%</span>
+                <button type="button" class="mini-btn js-zoom-in">+</button>
+                <button type="button" class="mini-btn js-reset">Centrar</button>
+              </div>
+              <div class="mini-controls">
+                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
+                <button type="button" class="mini-btn js-overview">General</button>
+              </div>
+            </div>
           </div>
           <div class="focus-copy">
             <h2>3. Cómo deben estar las estufas exteriores (Art. 54)</h2>
@@ -358,12 +502,28 @@
           </div>
         </article>
 
-        <!-- 4. Puerta y falta de exposición visible -->
-        <article class="focus-card" style="--ox: 57%; --oy: 45%; --z: 2.3;">
-          <div class="zoom-box">
-            <img src="./terraza.jpg" alt="Puerta de acceso sin carteles de autorización ni plano (generada por IA)" />
-            <span class="ai-badge">(generada por IA)</span>
-            <span class="focus-tag">Zoom · Puerta y exposición</span>
+        <!-- 4. Puerta y exposición -->
+        <article class="focus-card" data-ox="57%" data-oy="45%" data-z="3.2" data-zx="56%" data-zy="46%" data-zw="24%" data-zh="28%">
+          <div class="zoom-col">
+            <div class="zoom-box lit">
+              <img src="./terraza.jpg" alt="Puerta de acceso sin carteles de autorización ni plano (generada por IA)" />
+              <div class="spotlight-mask"></div>
+              <div class="zone-ring"></div>
+              <span class="ai-badge">(generada por IA)</span>
+              <span class="focus-tag">Puerta y exposición</span>
+            </div>
+            <div class="card-bar">
+              <div class="mini-controls">
+                <button type="button" class="mini-btn js-zoom-out">−</button>
+                <span class="zoom-val js-zoom-val">320%</span>
+                <button type="button" class="mini-btn js-zoom-in">+</button>
+                <button type="button" class="mini-btn js-reset">Centrar</button>
+              </div>
+              <div class="mini-controls">
+                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
+                <button type="button" class="mini-btn js-overview">General</button>
+              </div>
+            </div>
           </div>
           <div class="focus-copy">
             <h2>4. Exposición de autorización y plano en puerta</h2>
@@ -379,12 +539,28 @@
           </div>
         </article>
 
-        <!-- 5. Camarero sirviendo copas -->
-        <article class="focus-card" style="--ox: 64%; --oy: 53%; --z: 2.6;">
-          <div class="zoom-box">
-            <img src="./terraza.jpg" alt="Camarero sirviendo copas en bandeja (generada por IA)" />
-            <span class="ai-badge">(generada por IA)</span>
-            <span class="focus-tag">Zoom · Camarero y servicio</span>
+        <!-- 5. Camarero -->
+        <article class="focus-card" data-ox="64%" data-oy="53%" data-z="3.6" data-zx="58%" data-zy="54%" data-zw="20%" data-zh="28%">
+          <div class="zoom-col">
+            <div class="zoom-box lit">
+              <img src="./terraza.jpg" alt="Camarero sirviendo copas en bandeja (generada por IA)" />
+              <div class="spotlight-mask"></div>
+              <div class="zone-ring"></div>
+              <span class="ai-badge">(generada por IA)</span>
+              <span class="focus-tag">Camarero y servicio</span>
+            </div>
+            <div class="card-bar">
+              <div class="mini-controls">
+                <button type="button" class="mini-btn js-zoom-out">−</button>
+                <span class="zoom-val js-zoom-val">360%</span>
+                <button type="button" class="mini-btn js-zoom-in">+</button>
+                <button type="button" class="mini-btn js-reset">Centrar</button>
+              </div>
+              <div class="mini-controls">
+                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
+                <button type="button" class="mini-btn js-overview">General</button>
+              </div>
+            </div>
           </div>
           <div class="focus-copy">
             <h2>5. Servicio de consumiciones fuera de horario</h2>
@@ -392,12 +568,28 @@
           </div>
         </article>
 
-        <!-- 6. Mesa pegada a fachada (chica y señor con barba) -->
-        <article class="focus-card" style="--ox: 71%; --oy: 61%; --z: 2.7;">
-          <div class="zoom-box">
-            <img src="./terraza.jpg" alt="Mesa pegada a fachada con una chica y un señor con barba (generada por IA)" />
-            <span class="ai-badge">(generada por IA)</span>
-            <span class="focus-tag">Zoom · Mesa junto a fachada</span>
+        <!-- 6. Mesa pegada a fachada -->
+        <article class="focus-card" data-ox="72%" data-oy="62%" data-z="3.5" data-zx="56%" data-zy="62%" data-zw="28%" data-zh="26%">
+          <div class="zoom-col">
+            <div class="zoom-box lit">
+              <img src="./terraza.jpg" alt="Mesa pegada a fachada con una chica y un señor con barba (generada por IA)" />
+              <div class="spotlight-mask"></div>
+              <div class="zone-ring"></div>
+              <span class="ai-badge">(generada por IA)</span>
+              <span class="focus-tag">Mesa junto a fachada</span>
+            </div>
+            <div class="card-bar">
+              <div class="mini-controls">
+                <button type="button" class="mini-btn js-zoom-out">−</button>
+                <span class="zoom-val js-zoom-val">350%</span>
+                <button type="button" class="mini-btn js-zoom-in">+</button>
+                <button type="button" class="mini-btn js-reset">Centrar</button>
+              </div>
+              <div class="mini-controls">
+                <button type="button" class="mini-btn active js-spot">Iluminar zona</button>
+                <button type="button" class="mini-btn js-overview">General</button>
+              </div>
+            </div>
           </div>
           <div class="focus-copy">
             <h2>6. Banda libre peatonal junto a fachada</h2>
@@ -405,7 +597,7 @@
           </div>
         </article>
 
-        <!-- Reglas complementarias y excepciones -->
+        <!-- Reglas complementarias -->
         <section class="extra-rules" aria-label="Reglas complementarias y excepciones a comprobar in situ">
           <h2>Reglas complementarias y excepciones a comprobar in situ</h2>
           <ul>
@@ -424,18 +616,132 @@
   </div>
 
   <script>
-    const btnToggleZoom = document.getElementById('btnToggleZoom');
     const cards = [...document.querySelectorAll('.focus-card')];
-    const savedScales = cards.map(c => getComputedStyle(c).getPropertyValue('--z').trim() || '1');
-    let zoomEnabled = true;
+    const btnAllSpot = document.getElementById('btnAllSpot');
+    const btnAllTorch = document.getElementById('btnAllTorch');
+    let torchMode = false;
+    let allSpotOn = true;
 
-    btnToggleZoom.addEventListener('click', () => {
-      zoomEnabled = !zoomEnabled;
-      cards.forEach((card, i) => {
-        card.style.setProperty('--z', zoomEnabled ? savedScales[i] : '1');
+    const controllers = cards.map(card => {
+      const box = card.querySelector('.zoom-box');
+      const valEl = card.querySelector('.js-zoom-val');
+      const btnIn = card.querySelector('.js-zoom-in');
+      const btnOut = card.querySelector('.js-zoom-out');
+      const btnReset = card.querySelector('.js-reset');
+      const btnSpot = card.querySelector('.js-spot');
+      const btnOverview = card.querySelector('.js-overview');
+
+      const baseZ = parseFloat(card.dataset.z || '2.8');
+      const ox = card.dataset.ox || '50%';
+      const oy = card.dataset.oy || '50%';
+
+      box.style.setProperty('--ox', ox);
+      box.style.setProperty('--oy', oy);
+      box.style.setProperty('--zx', card.dataset.zx || '50%');
+      box.style.setProperty('--zy', card.dataset.zy || '50%');
+      box.style.setProperty('--zw', card.dataset.zw || '28%');
+      box.style.setProperty('--zh', card.dataset.zh || '28%');
+      box.style.setProperty('--lx', '50%');
+      box.style.setProperty('--ly', '50%');
+
+      let z = baseZ;
+      let px = 0;
+      let py = 0;
+      let dragging = false;
+      let sx = 0;
+      let sy = 0;
+
+      function render() {
+        box.style.setProperty('--z', String(z));
+        box.style.setProperty('--px', `${px}px`);
+        box.style.setProperty('--py', `${py}px`);
+        valEl.textContent = `${Math.round(z * 100)}%`;
+      }
+
+      function setSpot(on) {
+        box.classList.toggle('lit', on);
+        btnSpot.classList.toggle('active', on);
+      }
+
+      render();
+
+      btnIn.addEventListener('click', () => { z = Math.min(6, +(z + 0.45).toFixed(2)); render(); });
+      btnOut.addEventListener('click', () => { z = Math.max(1, +(z - 0.45).toFixed(2)); render(); });
+      btnReset.addEventListener('click', () => {
+        z = baseZ; px = 0; py = 0;
+        btnOverview.classList.remove('active');
+        render();
       });
-      btnToggleZoom.classList.toggle('active', zoomEnabled);
-      btnToggleZoom.textContent = zoomEnabled ? 'Zoom activo' : 'Ver encuadre general';
+
+      btnSpot.addEventListener('click', () => setSpot(!box.classList.contains('lit')));
+
+      btnOverview.addEventListener('click', () => {
+        const general = z <= 1.05 && px === 0 && py === 0;
+        if (general) {
+          z = baseZ;
+          btnOverview.classList.remove('active');
+        } else {
+          z = 1; px = 0; py = 0;
+          btnOverview.classList.add('active');
+        }
+        render();
+      });
+
+      box.addEventListener('pointerdown', e => {
+        dragging = true;
+        box.classList.add('dragging');
+        sx = e.clientX - px;
+        sy = e.clientY - py;
+        box.setPointerCapture(e.pointerId);
+      });
+
+      box.addEventListener('pointermove', e => {
+        const rect = box.getBoundingClientRect();
+        if (torchMode) {
+          const lx = ((e.clientX - rect.left) / rect.width) * 100;
+          const ly = ((e.clientY - rect.top) / rect.height) * 100;
+          box.style.setProperty('--lx', `${lx.toFixed(1)}%`);
+          box.style.setProperty('--ly', `${ly.toFixed(1)}%`);
+          box.style.setProperty('--beam', '110px');
+          box.classList.add('lit');
+        }
+        if (!dragging) return;
+        px = Math.max(-220, Math.min(220, e.clientX - sx));
+        py = Math.max(-180, Math.min(180, e.clientY - sy));
+        render();
+      });
+
+      const stop = () => { dragging = false; box.classList.remove('dragging'); };
+      box.addEventListener('pointerup', stop);
+      box.addEventListener('pointercancel', stop);
+
+      box.addEventListener('wheel', e => {
+        e.preventDefault();
+        z = Math.min(6, Math.max(1, +(z + (e.deltaY < 0 ? 0.35 : -0.35)).toFixed(2)));
+        render();
+      }, { passive: false });
+
+      return { setSpot };
+    });
+
+    btnAllSpot.addEventListener('click', () => {
+      allSpotOn = !allSpotOn;
+      controllers.forEach(c => c.setSpot(allSpotOn));
+      btnAllSpot.classList.toggle('active', allSpotOn);
+      btnAllSpot.textContent = allSpotOn ? 'Iluminación dinámica: ON' : 'Iluminación dinámica: OFF';
+    });
+
+    btnAllTorch.addEventListener('click', () => {
+      torchMode = !torchMode;
+      btnAllTorch.classList.toggle('active', torchMode);
+      btnAllTorch.textContent = torchMode ? 'Modo linterna cursor: ON' : 'Modo linterna cursor';
+      if (!torchMode) {
+        cards.forEach(card => {
+          const box = card.querySelector('.zoom-box');
+          box.style.removeProperty('--beam');
+          box.classList.toggle('lit', allSpotOn);
+        });
+      }
     });
   </script>
 </body>

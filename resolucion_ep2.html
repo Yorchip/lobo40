@@ -72,6 +72,8 @@
     .brand-title { font-weight: 800; letter-spacing: 0.04em; font-size: 1rem; }
     .brand-sub { font-size: 0.78rem; color: var(--muted); }
 
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
     a.ctrl-link, button.ctrl {
       background: var(--panel-2);
       color: var(--text);
@@ -89,6 +91,12 @@
     a.ctrl-link:hover, button.ctrl:hover, button.ctrl.active {
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    a.ctrl-link.accent-link {
+      border-color: var(--spot);
+      color: var(--spot);
+      font-weight: 700;
     }
 
     .layout {
@@ -302,7 +310,10 @@
             <div class="brand-sub">RESOLUCIÓN · EPISODIO 2 · OBSERVACIÓN PREVIA ANTES DE ENTRAR</div>
           </div>
         </div>
-        <a class="ctrl-link" href="./episodio2.html">← Volver al Episodio 2</a>
+        <div class="nav-actions">
+          <a class="ctrl-link" href="./episodio2.html">← Volver al Episodio 2</a>
+          <a class="ctrl-link accent-link" href="./resolucion_ep2_acta.html">Ir al acta (Parte 2) →</a>
+        </div>
       </header>
 
       <div class="layout">
@@ -449,7 +460,7 @@
 
       <footer class="status-bar">
         <span>Resolución · Parte 1 · Lobo 40</span>
-        <span>Referencia visual: ./terraza.jpg (generada por IA)</span>
+        <a class="ctrl-link" href="./resolucion_ep2_acta.html">Continuar al acta (Parte 2) →</a>
       </footer>
     </section>
   </div>

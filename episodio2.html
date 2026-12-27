@@ -30,9 +30,9 @@
     }
 
     .shell {
-      max-width: 1240px;
-      margin: 14px auto;
-      padding: 0 12px 32px;
+      max-width: 1180px;
+      margin: 16px auto;
+      padding: 0 14px 34px;
     }
 
     .console {
@@ -94,7 +94,7 @@
     .inc-meta strong { color: var(--text); }
 
     .body {
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -160,9 +160,9 @@
     .pan-viewport {
       position: relative;
       width: 100%;
-      height: 76vh;
-      min-height: 520px;
-      max-height: 920px;
+      height: 72vh;
+      min-height: 460px;
+      max-height: 820px;
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 0 0 10px 10px;
@@ -173,7 +173,7 @@
     }
 
     .console:fullscreen .pan-viewport {
-      height: calc(100vh - 145px);
+      height: calc(100vh - 150px);
       max-height: none;
       border-radius: 10px;
     }
@@ -234,6 +234,24 @@
       pointer-events: none;
     }
 
+    .below-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .toast-status {
+      font-size: 0.8rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
     .audio-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -251,7 +269,7 @@
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .audio-top {
@@ -265,12 +283,49 @@
 
     .audio-top strong { color: var(--text); }
 
-    audio {
-      width: 100%;
+    .dark-player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-btn {
+      width: 36px;
       height: 36px;
-      color-scheme: dark;
-      filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(1.05);
-      border-radius: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: var(--bg);
+      color: var(--accent);
+      font-size: 0.92rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .play-btn:hover { border-color: var(--accent); }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    .time-txt {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .law-drawer {
@@ -452,9 +507,7 @@
               <button type="button" class="ctrl" id="btnZoomIn" aria-label="Ampliar">+</button>
               <button type="button" class="ctrl" id="btnFit">Ajustar</button>
               <button type="button" class="ctrl" id="btn100">100% real</button>
-              <button type="button" class="ctrl" id="btnFullscreen">Pantalla completa</button>
-              <button type="button" class="ctrl" id="btnLaw" aria-expanded="false">Horario de terrazas</button>
-              <button type="button" class="ctrl" id="btnChecklist" aria-expanded="false">Checklist de contraste</button>
+              <button type="button" class="ctrl" data-action="fullscreen">Pantalla completa</button>
             </div>
             <a class="ctrl-link" href="./index.html">← Episodio 1</a>
           </div>
@@ -476,25 +529,48 @@
           </div>
         </div>
 
+        <div class="below-bar" id="controlsBelow">
+          <div class="viewer-controls">
+            <button type="button" class="ctrl" data-action="law" aria-expanded="false">Horario de terrazas</button>
+            <button type="button" class="ctrl" data-action="checklist" aria-expanded="false">Checklist de contraste</button>
+            <button type="button" class="ctrl" data-action="fullscreen">Pantalla completa</button>
+          </div>
+          <span class="toast-status" id="toastStatus" role="status" aria-live="polite"></span>
+        </div>
+
         <section class="audio-grid" aria-label="Audios de la intervención">
           <div class="audio-panel">
             <div class="audio-top">
               <span><strong>Sala 092</strong> · comunicado_092.mp3</span>
-              <span id="time092">0:00 / 0:00</span>
+              <button type="button" class="ctrl" id="reset092">Reiniciar</button>
             </div>
-            <audio id="audio092" controls preload="metadata">
+            <audio id="audio092" preload="metadata">
               <source src="./comunicado_092.mp3" type="audio/mpeg" />
             </audio>
+            <div class="dark-player">
+              <button type="button" class="play-btn" id="play092" aria-label="Reproducir o pausar Sala 092">▶</button>
+              <div class="progress-track" id="track092" aria-label="Progreso Sala 092">
+                <div class="progress-fill" id="fill092"></div>
+              </div>
+              <span class="time-txt" id="time092">0:00 / 0:00</span>
+            </div>
           </div>
 
           <div class="audio-panel">
             <div class="audio-top">
               <span><strong>Aproximación Lobo 40</strong> · respuesta.mp3</span>
-              <span id="timeResp">0:00 / 0:00</span>
+              <button type="button" class="ctrl" id="resetResp">Reiniciar</button>
             </div>
-            <audio id="audioResp" controls preload="metadata">
+            <audio id="audioResp" preload="metadata">
               <source src="./respuesta.mp3" type="audio/mpeg" />
             </audio>
+            <div class="dark-player">
+              <button type="button" class="play-btn" id="playResp" aria-label="Reproducir o pausar respuesta Lobo 40">▶</button>
+              <div class="progress-track" id="trackResp" aria-label="Progreso respuesta Lobo 40">
+                <div class="progress-fill" id="fillResp"></div>
+              </div>
+              <span class="time-txt" id="timeResp">0:00 / 0:00</span>
+            </div>
           </div>
         </section>
 
@@ -655,6 +731,7 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
     const stage = document.getElementById('stage');
     const zoomLabel = document.getElementById('zoomLabel');
     const consoleRoot = document.getElementById('consoleRoot');
+    const toastStatus = document.getElementById('toastStatus');
 
     img.addEventListener('error', () => { fallback.hidden = false; });
 
@@ -663,8 +740,16 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
     let tx = 0;
     let ty = 0;
     let dragging = false;
+    let movedDuringDrag = false;
     let startX = 0;
     let startY = 0;
+    let toastTimer = null;
+
+    function notify(msg) {
+      toastStatus.textContent = msg;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastStatus.textContent = ''; }, 3200);
+    }
 
     function applyTransform() {
       if (mode === 'fit') {
@@ -729,12 +814,8 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
     });
 
     viewport.addEventListener('pointerdown', e => {
-      if (mode === 'fit') {
-        mode = 'free';
-        scale = 1.25;
-        applyTransform();
-      }
       dragging = true;
+      movedDuringDrag = false;
       viewport.classList.add('dragging');
       startX = e.clientX - tx;
       startY = e.clientY - ty;
@@ -743,8 +824,17 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
 
     viewport.addEventListener('pointermove', e => {
       if (!dragging) return;
-      tx = e.clientX - startX;
-      ty = e.clientY - startY;
+      const nx = e.clientX - startX;
+      const ny = e.clientY - startY;
+      if (Math.abs(nx - tx) > 4 || Math.abs(ny - ty) > 4) {
+        movedDuringDrag = true;
+        if (mode === 'fit') {
+          mode = 'free';
+          scale = 1.25;
+        }
+      }
+      tx = nx;
+      ty = ny;
       applyTransform();
     });
 
@@ -755,53 +845,118 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
     viewport.addEventListener('pointerup', stopDrag);
     viewport.addEventListener('pointercancel', stopDrag);
 
-    const btnFs = document.getElementById('btnFullscreen');
-    btnFs.addEventListener('click', async () => {
+    async function toggleFullscreen() {
       try {
-        if (!document.fullscreenElement) await consoleRoot.requestFullscreen();
-        else await document.exitFullscreen();
+        if (!document.fullscreenElement) {
+          await consoleRoot.requestFullscreen();
+          notify('Pantalla completa activada');
+        } else {
+          await document.exitFullscreen();
+          notify('Pantalla completa desactivada');
+        }
       } catch (_) {
         setFit();
       }
-    });
+    }
 
-    document.addEventListener('fullscreenchange', () => {
-      btnFs.classList.toggle('active', Boolean(document.fullscreenElement));
-    });
+    const lawDrawer = document.getElementById('lawDrawer');
+    const checklistBox = document.getElementById('checklistBox');
+    const lawBtns = [...document.querySelectorAll('[data-action="law"]')];
+    const chkBtns = [...document.querySelectorAll('[data-action="checklist"]')];
+    const fsBtns = [...document.querySelectorAll('[data-action="fullscreen"]')];
 
-    function bindAudioTime(audioId, labelId) {
-      const el = document.getElementById(audioId);
-      const out = document.getElementById(labelId);
-      if (!el || !out) return;
+    function syncActionButtons() {
+      lawBtns.forEach(b => {
+        b.classList.toggle('active', !lawDrawer.hidden);
+        b.setAttribute('aria-expanded', String(!lawDrawer.hidden));
+      });
+      chkBtns.forEach(b => {
+        b.classList.toggle('active', !checklistBox.hidden);
+        b.setAttribute('aria-expanded', String(!checklistBox.hidden));
+      });
+      fsBtns.forEach(b => b.classList.toggle('active', Boolean(document.fullscreenElement)));
+    }
+
+    lawBtns.forEach(b => b.addEventListener('click', () => {
+      lawDrawer.hidden = !lawDrawer.hidden;
+      syncActionButtons();
+      notify(lawDrawer.hidden ? 'Artículo 45 ocultado' : 'Artículo 45 mostrado debajo');
+    }));
+
+    chkBtns.forEach(b => b.addEventListener('click', () => {
+      checklistBox.hidden = !checklistBox.hidden;
+      syncActionButtons();
+      notify(checklistBox.hidden ? 'Checklist ocultado' : 'Checklist mostrado debajo');
+    }));
+
+    fsBtns.forEach(b => b.addEventListener('click', toggleFullscreen));
+    document.addEventListener('fullscreenchange', syncActionButtons);
+
+    function setupDarkPlayer({ audioId, playId, resetId, trackId, fillId, timeId }) {
+      const audio = document.getElementById(audioId);
+      const btnPlay = document.getElementById(playId);
+      const btnReset = document.getElementById(resetId);
+      const track = document.getElementById(trackId);
+      const fill = document.getElementById(fillId);
+      const timeOut = document.getElementById(timeId);
+      if (!audio || !btnPlay || !track || !fill || !timeOut) return;
+
       const fmt = s => {
         if (!isFinite(s)) return '0:00';
         const m = Math.floor(s / 60);
         const r = Math.floor(s % 60).toString().padStart(2, '0');
         return `${m}:${r}`;
       };
-      const sync = () => { out.textContent = `${fmt(el.currentTime)} / ${fmt(el.duration)}`; };
-      el.addEventListener('loadedmetadata', sync);
-      el.addEventListener('timeupdate', sync);
-    }
-    bindAudioTime('audio092', 'time092');
-    bindAudioTime('audioResp', 'timeResp');
 
-    const btnLaw = document.getElementById('btnLaw');
-    const lawDrawer = document.getElementById('lawDrawer');
-    btnLaw.addEventListener('click', () => {
-      const open = lawDrawer.hidden;
-      lawDrawer.hidden = !open;
-      btnLaw.classList.toggle('active', open);
-      btnLaw.setAttribute('aria-expanded', String(open));
+      const sync = () => {
+        const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+        fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        timeOut.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+      };
+
+      audio.addEventListener('loadedmetadata', sync);
+      audio.addEventListener('timeupdate', sync);
+      audio.addEventListener('play', () => { btnPlay.textContent = '⏸'; });
+      audio.addEventListener('pause', () => { btnPlay.textContent = '▶'; });
+      audio.addEventListener('ended', () => { btnPlay.textContent = '▶'; sync(); });
+
+      btnPlay.addEventListener('click', () => {
+        if (audio.paused) audio.play();
+        else audio.pause();
+      });
+
+      if (btnReset) {
+        btnReset.addEventListener('click', () => {
+          audio.currentTime = 0;
+          sync();
+        });
+      }
+
+      track.addEventListener('click', e => {
+        if (!audio.duration) return;
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * audio.duration;
+        sync();
+      });
+    }
+
+    setupDarkPlayer({
+      audioId: 'audio092',
+      playId: 'play092',
+      resetId: 'reset092',
+      trackId: 'track092',
+      fillId: 'fill092',
+      timeId: 'time092'
     });
 
-    const btnChecklist = document.getElementById('btnChecklist');
-    const checklistBox = document.getElementById('checklistBox');
-    btnChecklist.addEventListener('click', () => {
-      const open = checklistBox.hidden;
-      checklistBox.hidden = !open;
-      btnChecklist.classList.toggle('active', open);
-      btnChecklist.setAttribute('aria-expanded', String(open));
+    setupDarkPlayer({
+      audioId: 'audioResp',
+      playId: 'playResp',
+      resetId: 'resetResp',
+      trackId: 'trackResp',
+      fillId: 'fillResp',
+      timeId: 'timeResp'
     });
 
     const tabs = [...document.querySelectorAll('[data-tab]')];

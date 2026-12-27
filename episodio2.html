@@ -100,10 +100,10 @@
       gap: 14px;
     }
 
-    /* Fila superior: ~2/3 terraza a la izquierda, audios en el lateral derecho (~1/3) */
+    /* Fila superior: 2/3 exactos terraza a la izquierda, 1/3 lateral derecho */
     .stage-row {
       display: grid;
-      grid-template-columns: minmax(380px, 2fr) minmax(240px, 1fr);
+      grid-template-columns: calc((100% - 14px) * 2 / 3) calc((100% - 14px) / 3);
       gap: 14px;
       align-items: stretch;
     }
@@ -179,9 +179,8 @@
       position: relative;
       width: 100%;
       flex: 1;
-      height: 52vh;
-      min-height: 360px;
-      max-height: 620px;
+      aspect-ratio: 16 / 10;
+      min-height: 400px;
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 0 0 10px 10px;
@@ -193,7 +192,7 @@
 
     .console:fullscreen .pan-viewport {
       height: calc(100vh - 220px);
-      max-height: none;
+      aspect-ratio: auto;
       border-radius: 10px;
     }
 
@@ -253,80 +252,128 @@
       pointer-events: none;
     }
 
-    .audio-sidebar {
+    /* Lateral derecho: audios compactos + aprovechamiento de espacio */
+    .side-col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      justify-content: space-between;
+      gap: 10px;
       min-width: 0;
     }
 
-    .audio-panel {
+    .audio-strip {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      flex: 1;
-      justify-content: center;
+      gap: 6px;
     }
 
-    .audio-top {
+    .audio-label {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
-    .audio-top strong { color: var(--text); }
+    .audio-label strong { color: var(--text); }
 
-    .dark-player {
+    .strip-line {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .play-btn {
-      width: 38px;
-      height: 38px;
+    .play-mini {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 1px solid rgba(56, 189, 248, 0.55);
       background: var(--bg);
       color: var(--accent);
-      font-size: 0.95rem;
+      font-size: 0.78rem;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .play-btn:hover { border-color: var(--accent); }
-
-    .progress-track {
+    .spectrum {
       flex: 1;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      overflow: hidden;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
       cursor: pointer;
-      position: relative;
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.08s linear;
+    .spec-bar {
+      flex: 1;
+      border-radius: 2px;
+      background: #2f4561;
+      transition: background 0.1s ease;
     }
 
-    .time-txt {
-      font-size: 0.8rem;
+    .spec-bar.on { background: var(--accent); }
+
+    .time-mini {
+      font-size: 0.72rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+    }
+
+    .reset-mini {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .reset-mini:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .side-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .side-card h3 {
+      margin: 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .side-card ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .side-card li { margin-bottom: 5px; }
+
+    .side-note {
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .below-bar {
@@ -549,38 +596,47 @@
             </div>
           </div>
 
-          <aside class="audio-sidebar" aria-label="Audios de la intervención">
-            <div class="audio-panel">
-              <div class="audio-top">
+          <aside class="side-col" aria-label="Audios y consignas de Lobo 40">
+            <div class="audio-strip">
+              <div class="audio-label">
                 <span><strong>Sala 092</strong> · comunicado_092.mp3</span>
-                <button type="button" class="ctrl" id="reset092">Reiniciar</button>
+                <button type="button" class="reset-mini" id="reset092">0:00</button>
               </div>
               <audio id="audio092" preload="metadata">
                 <source src="./comunicado_092.mp3" type="audio/mpeg" />
               </audio>
-              <div class="dark-player">
-                <button type="button" class="play-btn" id="play092" aria-label="Reproducir o pausar Sala 092">▶</button>
-                <div class="progress-track" id="track092" aria-label="Progreso Sala 092">
-                  <div class="progress-fill" id="fill092"></div>
-                </div>
-                <span class="time-txt" id="time092">0:00 / 0:00</span>
+              <div class="strip-line">
+                <button type="button" class="play-mini" id="play092" aria-label="Reproducir Sala 092">▶</button>
+                <div class="spectrum" id="spec092" aria-label="Espectro Sala 092"></div>
+                <span class="time-mini" id="time092">0:00</span>
               </div>
             </div>
 
-            <div class="audio-panel">
-              <div class="audio-top">
-                <span><strong>Respuesta · Lobo 40</strong> · respuesta.mp3</span>
-                <button type="button" class="ctrl" id="resetResp">Reiniciar</button>
+            <div class="audio-strip">
+              <div class="audio-label">
+                <span><strong>Lobo 40</strong> · respuesta.mp3</span>
+                <button type="button" class="reset-mini" id="resetResp">0:00</button>
               </div>
               <audio id="audioResp" preload="metadata">
                 <source src="./respuesta.mp3" type="audio/mpeg" />
               </audio>
-              <div class="dark-player">
-                <button type="button" class="play-btn" id="playResp" aria-label="Reproducir o pausar respuesta Lobo 40">▶</button>
-                <div class="progress-track" id="trackResp" aria-label="Progreso respuesta Lobo 40">
-                  <div class="progress-fill" id="fillResp"></div>
-                </div>
-                <span class="time-txt" id="timeResp">0:00 / 0:00</span>
+              <div class="strip-line">
+                <button type="button" class="play-mini" id="playResp" aria-label="Reproducir respuesta Lobo 40">▶</button>
+                <div class="spectrum" id="specResp" aria-label="Espectro respuesta Lobo 40"></div>
+                <span class="time-mini" id="timeResp">0:00</span>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <h3>Consignas · Lobo 40</h3>
+              <ul>
+                <li>Entrevista al encargado y verificación de licencia y plano visibles.</li>
+                <li>Exceso sobre fachada (incluido zaguán) y autorización fehaciente.</li>
+                <li>Ocupación del abotonado podotáctil y separaciones en acera.</li>
+                <li>Acta con mesas, sillas, usuarios y metros de exceso.</li>
+              </ul>
+              <div class="side-note">
+                <strong>Cruce:</strong> C/ Joaquín Costa con C/ Burriana · Martes febrero (03:35 h).
               </div>
             </div>
           </aside>
@@ -908,14 +964,21 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
     fsBtns.forEach(b => b.addEventListener('click', toggleFullscreen));
     document.addEventListener('fullscreenchange', syncActionButtons);
 
-    function setupDarkPlayer({ audioId, playId, resetId, trackId, fillId, timeId }) {
+    function setupSpectrumPlayer({ audioId, playId, resetId, specId, timeId, pattern }) {
       const audio = document.getElementById(audioId);
       const btnPlay = document.getElementById(playId);
       const btnReset = document.getElementById(resetId);
-      const track = document.getElementById(trackId);
-      const fill = document.getElementById(fillId);
+      const spec = document.getElementById(specId);
       const timeOut = document.getElementById(timeId);
-      if (!audio || !btnPlay || !track || !fill || !timeOut) return;
+      if (!audio || !btnPlay || !spec || !timeOut) return;
+
+      const bars = pattern.map(h => {
+        const el = document.createElement('div');
+        el.className = 'spec-bar';
+        el.style.height = `${h}%`;
+        spec.appendChild(el);
+        return el;
+      });
 
       const fmt = s => {
         if (!isFinite(s)) return '0:00';
@@ -925,9 +988,10 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
       };
 
       const sync = () => {
-        const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-        fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-        timeOut.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+        const ratio = audio.duration ? audio.currentTime / audio.duration : 0;
+        const active = Math.floor(ratio * bars.length);
+        bars.forEach((b, i) => b.classList.toggle('on', i < active));
+        timeOut.textContent = fmt(audio.currentTime);
       };
 
       audio.addEventListener('loadedmetadata', sync);
@@ -948,31 +1012,31 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
         });
       }
 
-      track.addEventListener('click', e => {
+      spec.addEventListener('click', e => {
         if (!audio.duration) return;
-        const rect = track.getBoundingClientRect();
+        const rect = spec.getBoundingClientRect();
         const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
         audio.currentTime = ratio * audio.duration;
         sync();
       });
     }
 
-    setupDarkPlayer({
+    setupSpectrumPlayer({
       audioId: 'audio092',
       playId: 'play092',
       resetId: 'reset092',
-      trackId: 'track092',
-      fillId: 'fill092',
-      timeId: 'time092'
+      specId: 'spec092',
+      timeId: 'time092',
+      pattern: [35,62,48,88,74,42,92,66,54,84,38,72,95,58,44,80,64,90,46,70,52,82,40,60]
     });
 
-    setupDarkPlayer({
+    setupSpectrumPlayer({
       audioId: 'audioResp',
       playId: 'playResp',
       resetId: 'resetResp',
-      trackId: 'trackResp',
-      fillId: 'fillResp',
-      timeId: 'timeResp'
+      specId: 'specResp',
+      timeId: 'timeResp',
+      pattern: [44,70,52,80,60,36,78,86,50,68,90,42,74,56,84,48,66,76,38,62,72,46,58,34]
     });
 
     const tabs = [...document.querySelectorAll('[data-tab]')];

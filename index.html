@@ -18,6 +18,8 @@
 
     * { box-sizing: border-box; }
 
+    [hidden] { display: none !important; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -690,10 +692,10 @@
               <span class="bridge-tag">TRANSICIÓN · EPISODIO 1 → EPISODIO 2</span>
               <h3>A qué te puedes encontrar al llegar a C/ Joaquín Costa con C/ Burriana</h3>
             </div>
-            <button type="button" class="ctrl active" id="btnToggleBridge">Ocultar briefing</button>
+            <button type="button" class="ctrl" id="btnToggleBridge">Mostrar briefing</button>
           </div>
 
-          <div id="bridgeBody" class="bridge-body">
+          <div id="bridgeBody" class="bridge-body" hidden>
             <p class="bridge-lead">
               Antes de bajar del vehículo, conviene anticipar el escenario de ocio nocturno y organizar la intervención con criterio de seguridad y prueba.
             </p>

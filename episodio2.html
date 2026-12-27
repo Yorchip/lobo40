@@ -100,7 +100,6 @@
       gap: 14px;
     }
 
-    /* Fila superior: 2/3 exactos terraza a la izquierda, 1/3 lateral derecho */
     .stage-row {
       display: grid;
       grid-template-columns: calc((100% - 14px) * 2 / 3) calc((100% - 14px) / 3);
@@ -258,7 +257,6 @@
       pointer-events: none;
     }
 
-    /* Lateral derecho: audios compactos + aprovechamiento de espacio */
     .side-col {
       display: flex;
       flex-direction: column;
@@ -497,12 +495,6 @@
       color: var(--accent);
     }
 
-    .tab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
     .checklist-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -670,3 +662,312 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
         </section>
 
         <section class="units-grid" aria-label="Reparto operativo de unidades">
+          <article class="unit-card">
+            <div class="unit-head">
+              <span class="unit-name">LOBO 40</span>
+              <span class="unit-role">Dirección e inspección</span>
+            </div>
+            <ul>
+              <li>Observación previa, entrevista al encargado y control documental (licencia y plano visibles).</li>
+              <li>Comprobación de fachada ocupada (incluido zaguán) y posible autorización fehaciente.</li>
+              <li>Redacción del acta de ocupación con mesas, sillas, clientes en uso, detalle por tramo y metros de exceso.</li>
+            </ul>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-head">
+              <span class="unit-name">DELTA 350</span>
+              <span class="unit-role">Perímetro y medición</span>
+            </div>
+            <ul>
+              <li>Cobertura exterior y ordenación del entorno durante la retirada progresiva de elementos.</li>
+              <li>Apoyo en la medición de tramos, separaciones libres y respeto del abotonado podotáctil.</li>
+              <li>Control de accesos mientras se verifica el interior del local.</li>
+            </ul>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-head">
+              <span class="unit-name">COBRA 50</span>
+              <span class="unit-role">Mesa del olor / sustancias</span>
+            </div>
+            <ul>
+              <li>Aproximación en binomio con contacto verbal y cobertura visual sobre manos y mesa.</li>
+              <li>Identificación de ocupantes, comprobación preventiva e incautación si procede.</li>
+              <li>Comunicación inmediata del resultado por malla a Lobo 40.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section id="checklistBox" class="checklist-box" hidden>
+          <div class="checklist-head">
+            <h3>Checklist de contraste · Criterios evaluables</h3>
+            <div class="viewer-controls">
+              <span class="zoom-readout" id="chkProgress">0 / 9</span>
+              <button type="button" class="ctrl" id="btnResetChk">Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="checklist-grid">
+            <div class="cat-card">
+              <div class="cat-title">Coordinación</div>
+              <label class="chk-row">
+                <input type="checkbox" />
+                <span>Emplear «colaboración» (no «apoyo») en el comunicado.</span>
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" />
+                <span>Reparto claro de binomios sin solapamientos.</span>
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" />
+                <span>Observación previa antes de abordar la terraza.</span>
+              </label>
+            </div>
+
+            <div class="cat-card">
+              <div class="cat-title">Inspección de terraza</div>
+              <label class="chk-row">
+                <input type="checkbox" />
+                <span>Licencia y plano visibles + régimen horario (fuera de ZAS).</span>
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" />
+                <span>Fachada / zaguán y autorización fehaciente.</span>
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" />
+                <span>Abotonado podotáctil, separaciones y metros de exceso.</span>
+              </label>
+            </div>
+
+            <div class="cat-card">
+              <div class="cat-title">Acta y mesa conflicto</div>
+              <label class="chk-row">
+                <input type="checkbox" />
+                <span>Acta: mesas, sillas, clientes en uso y detalle por lado/tramo.</span>
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" />
+                <span>Entrevista técnica al encargado sin discusiones.</span>
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" />
+                <span>Actuación segura en binomio en la mesa del olor/sustancias.</span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="status-bar">
+        <span>Academia de inspección · Policía Local de Valencia · Supuesto cerrado</span>
+        <span>Rutas relativas ./ · Checklist oculto por defecto</span>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const consoleRoot = document.getElementById('consoleRoot');
+      const lawDrawer = document.getElementById('lawDrawer');
+      const checklistBox = document.getElementById('checklistBox');
+      const toastStatus = document.getElementById('toastStatus');
+
+      function setToast(msg) {
+        toastStatus.textContent = msg;
+        clearTimeout(setToast._t);
+        setToast._t = setTimeout(() => { toastStatus.textContent = ''; }, 2600);
+      }
+
+      // 1) Botones de barra inferior (Horario, Checklist, Pantalla completa)
+      document.querySelectorAll('[data-action="law"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const open = lawDrawer.hidden;
+          lawDrawer.hidden = !open;
+          btn.classList.toggle('active', open);
+          btn.setAttribute('aria-expanded', String(open));
+          setToast(open ? 'Mostrando Art. 45 (Horario de terrazas).' : 'Horario de terrazas oculto.');
+        });
+      });
+
+      document.querySelectorAll('[data-action="checklist"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const open = checklistBox.hidden;
+          checklistBox.hidden = !open;
+          btn.classList.toggle('active', open);
+          btn.setAttribute('aria-expanded', String(open));
+          setToast(open ? 'Checklist de contraste desplegado.' : 'Checklist de contraste oculto.');
+          if (open) checklistBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      document.querySelectorAll('[data-action="fullscreen"]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            if (!document.fullscreenElement) {
+              await consoleRoot.requestFullscreen();
+            } else {
+              await document.exitFullscreen();
+            }
+          } catch (e) {
+            setToast('Pantalla completa no disponible en este navegador.');
+          }
+        });
+      });
+
+      // 2) Checklist progreso
+      const chkInputs = document.querySelectorAll('#checklistBox input[type="checkbox"]');
+      const chkProgress = document.getElementById('chkProgress');
+      const btnResetChk = document.getElementById('btnResetChk');
+
+      function updateChk() {
+        const done = Array.from(chkInputs).filter(i => i.checked).length;
+        chkProgress.textContent = `${done} / ${chkInputs.length}`;
+      }
+      chkInputs.forEach(i => i.addEventListener('change', updateChk));
+      btnResetChk.addEventListener('click', () => {
+        chkInputs.forEach(i => { i.checked = false; });
+        updateChk();
+        setToast('Checklist reiniciado.');
+      });
+      updateChk();
+
+      // 3) Visor de terraza.jpg (zoom + arrastre + fallback)
+      const viewport = document.getElementById('viewport');
+      const stage = document.getElementById('stage');
+      const img = document.getElementById('imgTerraza');
+      const imgFallback = document.getElementById('imgFallback');
+      const zoomLabel = document.getElementById('zoomLabel');
+
+      let scale = 1;
+      let tx = 0;
+      let ty = 0;
+      let dragging = false;
+      let sx = 0;
+      let sy = 0;
+      let fitted = true;
+
+      img.addEventListener('error', () => { imgFallback.hidden = false; });
+
+      function applyTransform() {
+        stage.classList.toggle('zoomed', !fitted && scale > 1);
+        stage.style.transform = fitted
+          ? 'translate(0px, 0px) scale(1)'
+          : `translate(${tx}px, ${ty}px) scale(${scale})`;
+        zoomLabel.textContent = fitted ? 'Ajustar' : `${Math.round(scale * 100)}%`;
+      }
+
+      document.getElementById('btnFit').addEventListener('click', () => {
+        fitted = true; scale = 1; tx = 0; ty = 0; applyTransform();
+      });
+      document.getElementById('btn100').addEventListener('click', () => {
+        fitted = false; scale = 1; tx = 0; ty = 0; applyTransform();
+      });
+      document.getElementById('btnZoomIn').addEventListener('click', () => {
+        fitted = false; scale = Math.min(4, +(scale + 0.25).toFixed(2)); applyTransform();
+      });
+      document.getElementById('btnZoomOut').addEventListener('click', () => {
+        scale = Math.max(0.5, +(scale - 0.25).toFixed(2));
+        if (scale <= 1 && fitted) { tx = 0; ty = 0; }
+        else { fitted = false; }
+        applyTransform();
+      });
+
+      viewport.addEventListener('dblclick', () => {
+        if (fitted || scale < 1.9) { fitted = false; scale = 2; }
+        else { fitted = true; scale = 1; tx = 0; ty = 0; }
+        applyTransform();
+      });
+
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        fitted = false;
+        const delta = e.deltaY < 0 ? 0.2 : -0.2;
+        scale = Math.min(4, Math.max(0.5, +(scale + delta).toFixed(2)));
+        applyTransform();
+      }, { passive: false });
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (fitted) return;
+        dragging = true;
+        sx = e.clientX - tx;
+        sy = e.clientY - ty;
+        viewport.classList.add('dragging');
+        viewport.setPointerCapture(e.pointerId);
+      });
+      viewport.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        tx = e.clientX - sx;
+        ty = e.clientY - sy;
+        applyTransform();
+      });
+      viewport.addEventListener('pointerup', () => {
+        dragging = false;
+        viewport.classList.remove('dragging');
+      });
+
+      // 4) Reproductores compactos con espectro
+      function fmt(sec) {
+        if (!isFinite(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      function wireAudio(audioId, playId, resetId, specId, timeId) {
+        const audio = document.getElementById(audioId);
+        const playBtn = document.getElementById(playId);
+        const resetBtn = document.getElementById(resetId);
+        const spec = document.getElementById(specId);
+        const timeEl = document.getElementById(timeId);
+
+        const bars = [];
+        for (let i = 0; i < 24; i++) {
+          const b = document.createElement('div');
+          b.className = 'spec-bar';
+          b.style.height = `${28 + Math.round(Math.abs(Math.sin(i * 0.7)) * 68)}%`;
+          spec.appendChild(b);
+          bars.push(b);
+        }
+
+        function sync() {
+          const dur = audio.duration || 0;
+          const ratio = dur ? audio.currentTime / dur : 0;
+          const active = Math.round(ratio * bars.length);
+          bars.forEach((b, i) => b.classList.toggle('on', i < active));
+          timeEl.textContent = fmt(audio.currentTime);
+        }
+
+        playBtn.addEventListener('click', () => {
+          if (audio.paused) {
+            document.querySelectorAll('audio').forEach(a => { if (a !== audio) a.pause(); });
+            audio.play().catch(() => setToast('No se pudo reproducir el audio.'));
+          } else {
+            audio.pause();
+          }
+        });
+        resetBtn.addEventListener('click', () => {
+          audio.currentTime = 0;
+          sync();
+        });
+        spec.addEventListener('click', (e) => {
+          if (!audio.duration) return;
+          const rect = spec.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          audio.currentTime = p * audio.duration;
+          sync();
+        });
+        audio.addEventListener('play', () => { playBtn.textContent = '⏸'; });
+        audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+        audio.addEventListener('ended', () => { playBtn.textContent = '▶'; sync(); });
+        audio.addEventListener('timeupdate', sync);
+        audio.addEventListener('loadedmetadata', sync);
+      }
+
+      wireAudio('audio092', 'play092', 'reset092', 'spec092', 'time092');
+      wireAudio('audioResp', 'playResp', 'resetResp', 'specResp', 'timeResp');
+    })();
+  </script>
+</body>
+</html>

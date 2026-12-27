@@ -251,6 +251,9 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .checklist-head {
@@ -259,7 +262,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
     }
 
     .checklist-head h3 {
@@ -268,6 +270,12 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent);
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .checklist-grid {
@@ -563,11 +571,20 @@
             <h3>Pauta de contraste (tras elaborar la hipótesis inicial)</h3>
             <div class="audio-actions">
               <span class="time-txt" id="chkProgress">0 / 6 marcados</span>
-              <button type="button" class="ctrl" id="btnResetChk">Limpiar marcas</button>
+              <button type="button" class="ctrl" id="btnResetChk">Limpiar pestaña</button>
             </div>
           </div>
 
-          <div class="checklist-grid">
+          <div class="tab-bar" role="tablist" aria-label="Secciones del checklist">
+            <button type="button" class="ctrl active" role="tab" aria-selected="true" data-tab="aproximacion">
+              Ep. 1 · Aproximación y seguridad
+            </button>
+            <button type="button" class="ctrl" role="tab" aria-selected="false" data-tab="terraza">
+              Ep. 2 · Terraza y acta de ocupación
+            </button>
+          </div>
+
+          <div class="checklist-grid" data-tab-panel="aproximacion">
             <div class="cat-card">
               <div class="cat-title">Datos del requerimiento</div>
               <label class="chk-row">
@@ -596,11 +613,49 @@
               <div class="cat-title">Personas y actas</div>
               <label class="chk-row">
                 <input type="checkbox" class="chk-item" />
-                <span>Identificar responsable/encargado del local y comprobar si hay licencia/autorización de terraza.</span>
+                <span>Identificar responsable/encargado y valorar colaboración de unidades (Lobo 40 / Delta 350 / Cobra 50).</span>
               </label>
               <label class="chk-row">
                 <input type="checkbox" class="chk-item" />
-                <span>Prever qué actas o diligencias podrían abrirse (convivencia/ruidos, ocupación, drogas, etc.).</span>
+                <span>Prever actas o diligencias (convivencia/ruidos, ocupación, drogas, art. 16.2 / 36.6 LOPSC).</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checklist-grid" data-tab-panel="terraza" hidden>
+            <div class="cat-card">
+              <div class="cat-title">Horario y documentación</div>
+              <label class="chk-row">
+                <input type="checkbox" class="chk-item" />
+                <span>Confirmar que Cánovas no es ZAS y que en martes de febrero (03:30 h) está fuera de horario.</span>
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" class="chk-item" />
+                <span>Comprobar licencia de terraza y plano expuestos y visibles desde el exterior.</span>
+              </label>
+            </div>
+
+            <div class="cat-card">
+              <div class="cat-title">Vía pública y accesibilidad</div>
+              <label class="chk-row">
+                <input type="checkbox" class="chk-item" />
+                <span>Detectar exceso de ocupación y si sobresale de fachada (con autorización fehaciente de titulares y constancia en terraza).</span>
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" class="chk-item" />
+                <span>Revisar si invade abotonado podotáctil o incumple separaciones a fachadas.</span>
+              </label>
+            </div>
+
+            <div class="cat-card">
+              <div class="cat-title">Acta de ocupación</div>
+              <label class="chk-row">
+                <input type="checkbox" class="chk-item" />
+                <span>Consignar nº de mesas, nº de sillas y clientes en uso.</span>
+              </label>
+              <label class="chk-row">
+                <input type="checkbox" class="chk-item" />
+                <span>Detallar exceso por lado/tramo y metros de exceso sobre el total autorizado.</span>
               </label>
             </div>
           </div>
@@ -660,4 +715,217 @@
 
               <article class="bridge-card">
                 <h4>Criterio práctico por emisora</h4>
-                <p><strong>Mejor pedir antes y anular después:</strong> al
+                <p><strong>Mejor pedir antes y anular después:</strong> al recibir el aviso o tras una primera visual sin bajar, interesa <strong>colaboración</strong> preventiva a Sala 092. Si son dos o tres clientes tranquilos y colaboradores, se anula: <em>«092 de Lobo 40, situación controlada en el punto, no son necesarias más unidades»</em>.</p>
+
+                <h4>1. Llegada, observación y terraza</h4>
+                <ul>
+                  <li><strong>Aproximación discreta:</strong> observar a distancia prudencial quiénes generan el escándalo y quién manipula o consume marihuana para individualizar conductas.</li>
+                  <li><strong>Régimen horario:</strong> Cánovas no pertenece a ZAS; rige horario general. En martes de febrero a las 03:30 h, la terraza está fuera de horario según ordenanza de ocupación.</li>
+                  <li><strong>Documentación visible:</strong> licencia de terraza y plano expuestos y visibles desde el exterior.</li>
+                  <li><strong>Excesos y accesibilidad:</strong> exceso de ocupación además del horario; si sobresale de fachada, comprobar autorización fehaciente de titulares y si consta en la terraza; revisar abotonado podotáctil y separaciones a fachadas.</li>
+                  <li><strong>Acta de ocupación:</strong> nº de mesas, nº de sillas, clientes en uso, detalle del exceso (metros por lado, podotáctil, etc.) y metros de exceso sobre el total autorizado.</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="bridge-footer">
+              <span>Siguiente paso: constatación directa en puerta (Episodio 2)</span>
+              <a class="bridge-next" href="./episodio2.html">Entrar al Episodio 2 →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="status-bar">
+        <span>Episodio 1 · Supuesto cerrado de academia</span>
+        <span>Estado: Pendiente de contrastar en el lugar</span>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audio092');
+    const btnPlay = document.getElementById('btnPlay');
+    const btnLoop = document.getElementById('btnLoop');
+    const btnTranscript = document.getElementById('btnTranscript');
+    const btnChecklist = document.getElementById('btnChecklist');
+    const transcriptBox = document.getElementById('transcriptBox');
+    const checklistBox = document.getElementById('checklistBox');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const playCountEl = document.getElementById('playCount');
+    const waveBars = document.getElementById('waveBars');
+
+    const heights = [38,65,45,82,95,55,70,40,88,60,92,48,76,52,85,68,44,79,94,58,72,42,84,63,90,47,74,56,81,41,66,36];
+    const bars = heights.map(h => {
+      const el = document.createElement('div');
+      el.className = 'bar';
+      el.style.height = `${h}%`;
+      waveBars.appendChild(el);
+      return el;
+    });
+
+    let listens = 0;
+    let countedCurrent = false;
+
+    const fmt = s => {
+      if (!isFinite(s)) return '0:00';
+      const m = Math.floor(s / 60);
+      const r = Math.floor(s % 60).toString().padStart(2, '0');
+      return `${m}:${r}`;
+    };
+
+    function updateWave() {
+      const ratio = audio.duration ? audio.currentTime / audio.duration : 0;
+      const activeIndex = Math.floor(ratio * bars.length);
+      bars.forEach((b, i) => b.classList.toggle('played', i < activeIndex));
+      timeDisplay.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+    }
+
+    audio.addEventListener('loadedmetadata', updateWave);
+    audio.addEventListener('timeupdate', updateWave);
+
+    audio.addEventListener('play', () => {
+      btnPlay.textContent = '⏸';
+      if (!countedCurrent) {
+        listens += 1;
+        countedCurrent = true;
+        playCountEl.textContent = `Escuchas: ${listens}`;
+      }
+    });
+
+    audio.addEventListener('pause', () => { btnPlay.textContent = '▶'; });
+    audio.addEventListener('ended', () => {
+      btnPlay.textContent = '▶';
+      countedCurrent = false;
+      updateWave();
+    });
+
+    btnPlay.addEventListener('click', () => {
+      if (audio.paused) audio.play();
+      else audio.pause();
+    });
+
+    waveBars.addEventListener('click', e => {
+      if (!audio.duration) return;
+      const rect = waveBars.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+      updateWave();
+    });
+
+    btnLoop.addEventListener('click', () => {
+      audio.loop = !audio.loop;
+      btnLoop.classList.toggle('active', audio.loop);
+    });
+
+    btnTranscript.addEventListener('click', () => {
+      transcriptBox.hidden = !transcriptBox.hidden;
+      btnTranscript.classList.toggle('active', !transcriptBox.hidden);
+    });
+
+    btnChecklist.addEventListener('click', () => {
+      checklistBox.hidden = !checklistBox.hidden;
+      btnChecklist.classList.toggle('active', !checklistBox.hidden);
+    });
+
+    const tabs = [...document.querySelectorAll('[data-tab]')];
+    const panels = [...document.querySelectorAll('[data-tab-panel]')];
+    const chkProgress = document.getElementById('chkProgress');
+    let activeTab = 'aproximacion';
+
+    function getActivePanel() {
+      return panels.find(p => p.dataset.tabPanel === activeTab);
+    }
+
+    function updateChkProgress() {
+      const panel = getActivePanel();
+      if (!panel) return;
+      const items = [...panel.querySelectorAll('.chk-item')];
+      const done = items.filter(c => c.checked).length;
+      chkProgress.textContent = `${done} / ${items.length} marcados`;
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeTab = tab.dataset.tab;
+        tabs.forEach(t => {
+          const isCurrent = t.dataset.tab === activeTab;
+          t.classList.toggle('active', isCurrent);
+          t.setAttribute('aria-selected', String(isCurrent));
+        });
+        panels.forEach(p => {
+          p.hidden = p.dataset.tabPanel !== activeTab;
+        });
+        updateChkProgress();
+      });
+    });
+
+    document.querySelectorAll('.chk-item').forEach(c => {
+      c.addEventListener('change', updateChkProgress);
+    });
+
+    document.getElementById('btnResetChk').addEventListener('click', () => {
+      const panel = getActivePanel();
+      if (!panel) return;
+      panel.querySelectorAll('.chk-item').forEach(c => { c.checked = false; });
+      updateChkProgress();
+    });
+
+    updateChkProgress();
+
+    document.querySelectorAll('[data-rate]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        audio.playbackRate = parseFloat(btn.dataset.rate);
+        document.querySelectorAll('[data-rate]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    const audioResp = document.getElementById('audioResp');
+    const btnPlayResp = document.getElementById('btnPlayResp');
+    const btnReplayResp = document.getElementById('btnReplayResp');
+    const respTime = document.getElementById('respTime');
+
+    if (audioResp && btnPlayResp && btnReplayResp && respTime) {
+      audioResp.addEventListener('loadedmetadata', () => {
+        respTime.textContent = `0:00 / ${fmt(audioResp.duration)}`;
+      });
+
+      audioResp.addEventListener('timeupdate', () => {
+        respTime.textContent = `${fmt(audioResp.currentTime)} / ${fmt(audioResp.duration)}`;
+      });
+
+      btnPlayResp.addEventListener('click', () => {
+        if (audioResp.paused) {
+          audioResp.play();
+          btnPlayResp.textContent = '⏸ Pausar';
+        } else {
+          audioResp.pause();
+          btnPlayResp.textContent = '▶ Reproducir';
+        }
+      });
+
+      btnReplayResp.addEventListener('click', () => {
+        audioResp.currentTime = 0;
+        audioResp.play();
+        btnPlayResp.textContent = '⏸ Pausar';
+      });
+
+      audioResp.addEventListener('ended', () => {
+        btnPlayResp.textContent = '▶ Reproducir';
+      });
+    }
+
+    const btnToggleBridge = document.getElementById('btnToggleBridge');
+    const bridgeBody = document.getElementById('bridgeBody');
+    if (btnToggleBridge && bridgeBody) {
+      btnToggleBridge.addEventListener('click', () => {
+        const hidden = bridgeBody.hidden;
+        bridgeBody.hidden = !hidden;
+        btnToggleBridge.textContent = hidden ? 'Ocultar briefing' : 'Mostrar briefing';
+        btnToggleBridge.classList.toggle('active', hidden);
+      });
+    }
+  </script>
+</body>
+</html>

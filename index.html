@@ -117,7 +117,7 @@
       align-items: center;
     }
 
-    button, .file-btn {
+    button {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -127,7 +127,7 @@
       cursor: pointer;
     }
 
-    button:hover, .file-btn:hover {
+    button:hover {
       border-color: var(--accent);
     }
 
@@ -175,15 +175,7 @@
       font-size: 0.95rem;
     }
 
-    textarea { min-height: 76px; resize: vertical; }
-
-    .check-item {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-      margin-bottom: 8px;
-      font-size: 0.92rem;
-    }
+    textarea { min-height: 82px; resize: vertical; }
 
     .feedback {
       margin-top: 12px;
@@ -194,8 +186,6 @@
       font-size: 0.92rem;
       display: none;
     }
-
-    input[type="file"] { display: none; }
   </style>
 </head>
 <body>
@@ -219,7 +209,7 @@
             onerror="document.getElementById('imgFallback').style.display='block';"
           />
           <div id="imgFallback" class="fallback-msg">
-            No se ha podido cargar <code>patrulla.jpg</code> desde la raíz del repositorio. Revisa que exista en la misma carpeta que <code>index.html</code> o cárgalo abajo como respaldo.
+            No se ha podido cargar <code>patrulla.jpg</code> desde la raíz del repositorio. Verifica que exista junto a <code>index.html</code>.
           </div>
         </div>
 
@@ -234,13 +224,6 @@
           <button type="button" data-rate="1">1x</button>
           <button type="button" data-rate="1.25">1.25x</button>
           <button type="button" id="btnToggleTranscript">Mostrar/ocultar transcripción</button>
-
-          <label class="file-btn" for="pickAudio">Cargar MP3 local</label>
-          <input id="pickAudio" type="file" accept="audio/*" />
-
-          <label class="file-btn" for="pickImg">Cargar JPG local</label>
-          <input id="pickImg" type="file" accept="image/*" />
-
           <span class="status" id="playCount">Escuchas: 0</span>
         </div>
 
@@ -257,38 +240,31 @@
 
         <div class="field">
           <label for="incidente">Nº de incidente / comunicado 092</label>
-          <input id="incidente" type="text" placeholder="Ej. 092-2026-..." />
+          <input id="incidente" type="text" placeholder="Si consta o pendiente de confirmar" />
         </div>
 
         <div class="field">
           <label for="ubicacion">Ubicación exacta</label>
-          <input id="ubicacion" type="text" placeholder="C/ Joaquín Costa cruce con C/ Burriana (Cánovas)" />
+          <input id="ubicacion" type="text" placeholder="Calle, cruce, zona..." />
         </div>
 
         <div class="field">
           <label for="local">Nombre comercial / titular (si consta)</label>
-          <input id="local" type="text" placeholder="Pendiente de constatar en el lugar" />
+          <input id="local" type="text" placeholder="No consta en el comunicado" />
         </div>
 
         <div class="field">
-          <label for="hechos">Hechos reportados vs. pendientes de constatar</label>
-          <textarea id="hechos" placeholder="Terraza montada, escándalo, olor a marihuana en mesa..."></textarea>
+          <label for="hechos">Aviso recibido vs. aspectos a contrastar al llegar</label>
+          <textarea id="hechos" placeholder="Anota lo comunicado y qué queda pendiente de verificación directa..."></textarea>
         </div>
 
         <div class="field">
-          <label for="actas">Posibles actas o comprobaciones previas</label>
-          <textarea id="actas" placeholder="Licencia de terraza, horario, encargado, identificaciones..."></textarea>
+          <label for="actas">Hipótesis de actuación / diligencias a valorar</label>
+          <textarea id="actas" placeholder="Escribe tus conclusiones iniciales según el avance del supuesto..."></textarea>
         </div>
-
-        <h2>Checklist antes de bajar del coche</h2>
-        <label class="check-item"><input type="checkbox" class="chk" /> Registrar hora de recepción, salida y llegada.</label>
-        <label class="check-item"><input type="checkbox" class="chk" /> Anotar nº de incidente 092 (si consta).</label>
-        <label class="check-item"><input type="checkbox" class="chk" /> Separar aviso vecinal de percepción directa.</label>
-        <label class="check-item"><input type="checkbox" class="chk" /> Prever comprobación de titularidad y autorización de terraza.</label>
-        <label class="check-item"><input type="checkbox" class="chk" /> Definir qué comprobar en la mesa del olor (seguridad ciudadana).</label>
 
         <div class="controls" style="margin-top: 14px;">
-          <button type="button" class="primary" id="btnCheck">Comprobar toma de notas</button>
+          <button type="button" class="primary" id="btnCheck">Registrar conclusiones iniciales</button>
           <button type="button" id="btnExport">Exportar borrador (.txt)</button>
         </div>
 
@@ -329,33 +305,17 @@
       box.hidden = !box.hidden;
     });
 
-    document.getElementById('pickAudio').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      audio.src = URL.createObjectURL(file);
-      audio.load();
-      countedCurrent = false;
-    });
-
-    document.getElementById('pickImg').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      document.getElementById('imgFallback').style.display = 'none';
-      document.getElementById('imgPatrulla').src = URL.createObjectURL(file);
-    });
-
     document.getElementById('btnCheck').addEventListener('click', () => {
-      const checks = [...document.querySelectorAll('.chk')];
-      const okChecks = checks.filter(c => c.checked).length;
       const ub = document.getElementById('ubicacion').value.trim();
       const hc = document.getElementById('hechos').value.trim();
+      const ac = document.getElementById('actas').value.trim();
       const fb = document.getElementById('feedback');
       fb.style.display = 'block';
 
-      if (okChecks >= 4 && ub && hc) {
-        fb.innerHTML = `<strong>Buena base para Episodio 2:</strong> ${okChecks}/${checks.length} puntos marcados y ubicación/hechos registrados. Recuerda mantener titular y nombre comercial como pendientes hasta constatarlos.`;
+      if (ub && hc) {
+        fb.innerHTML = `<strong>Notas guardadas para debate:</strong> ubicación y aviso registrados${ac ? ' con hipótesis iniciales' : ''}. En los siguientes episodios se irán contrastando los extremos en el lugar.`;
       } else {
-        fb.innerHTML = `<strong>Revisión pendiente:</strong> marca al menos 4 casillas (${okChecks}/${checks.length}) y completa ubicación y hechos antes de pasar al siguiente episodio.`;
+        fb.innerHTML = `<strong>Faltan datos base:</strong> completa al menos la ubicación y el resumen del aviso antes de contrastar con el grupo.`;
       }
     });
 
@@ -365,8 +325,8 @@
         `Nº incidente 092: ${document.getElementById('incidente').value || '[PENDIENTE]'}`,
         `Ubicación: ${document.getElementById('ubicacion').value || '[PENDIENTE]'}`,
         `Establecimiento/titular: ${document.getElementById('local').value || '[PENDIENTE]'}`,
-        `Hechos: ${document.getElementById('hechos').value || '[PENDIENTE]'}`,
-        `Actas/comprobaciones: ${document.getElementById('actas').value || '[PENDIENTE]'}`
+        `Aviso vs. contrastar: ${document.getElementById('hechos').value || '[PENDIENTE]'}`,
+        `Hipótesis/diligencias: ${document.getElementById('actas').value || '[PENDIENTE]'}`
       ].join('\n');
 
       const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });

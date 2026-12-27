@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOBO 40 · Episodio 2 · Intervención y Contraste</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-2: #17202b;
+      --border: #263242;
+      --text: #e6edf5;
+      --muted: #93a4b8;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --warn: #f59e0b;
+      --warn-dim: rgba(245, 158, 11, 0.14);
+      --ok: #22c55e;
+      --ok-dim: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-dim: rgba(239, 68, 68, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #132030 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(18, 24, 33, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: #1c2836;
+    }
+
+    .btn-primary {
+      background: var(--accent-dim);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #dff4ff;
+    }
+
+    .btn-warn {
+      background: var(--warn-dim);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fef3c7;
+    }
+
+    /* Layout grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(38, 50, 66, 0.7);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #d6e4f2;
+      margin: 0;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: #0d131a;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 12px;
+      background: #0a0e13;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kv {
+      background: var(--panel-2);
+      border: 1px solid rgba(38, 50, 66, 0.8);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .kv-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .kv-val {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Audio block */
+    .audio-row {
+      display: grid;
+      gap: 10px;
+    }
+
+    .audio-box {
+      background: var(--panel-2);
+      border: 1px solid rgba(38, 50, 66, 0.8);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .audio-box label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    audio {
+      width: 100%;
+      height: 34px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-dim);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--text);
+    }
+
+    /* Phase content */
+    .scene-box {
+      background: #0e141c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .scene-box p {
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+
+    .scene-box p:last-child { margin-bottom: 0; }
+
+    .dialogue {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .line {
+      background: var(--panel-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .line.warn { border-left-color: var(--warn); }
+    .line.danger { border-left-color: var(--danger); }
+
+    .speaker {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .line.warn .speaker { color: var(--warn); }
+    .line.danger .speaker { color: var(--danger); }
+
+    /* Binomios */
+    .units {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .units { grid-template-columns: 1fr; }
+    }
+
+    .unit-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+    }
+
+    .unit-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .unit-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #d5e1ee;
+    }
+
+    /* Checklist contrast */
+    .check-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bar {
+      width: 140px;
+      height: 8px;
+      background: #0d131a;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      transition: width 0.2s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ok);
+      flex: 0 0 auto;
+    }
+
+    .check-item .c-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      display: block;
+    }
+
+    .check-item .c-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .check-item.done {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .alert-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--warn-dim);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 12.5px;
+    }
+
+    /* Quick notes */
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      background: #0d131a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      resize: vertical;
+      margin-top: 8px;
+    }
+
+    .foot {
+      margin-top: 18px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge-live"><span class="dot"></span>EPISODIO 2</span>
+        <div>
+          <h1>LOBO 40 · Llegada, Entrevista y Mesa del Olor</h1>
+          <div class="meta-line">Martes 4 de febrero · 03:30 h · C/ Joaquín Costa con C/ Burriana (Cánovas · fuera de ZAS)</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a class="btn" href="./index.html">← Episodio 1</a>
+        <button class="btn btn-warn" id="toggleChecklistBtn" type="button" aria-expanded="false" aria-controls="checklistContraste">
+          Mostrar checklist de contraste
+        </button>
+      </nav>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Situación de llegada</h2>
+          <span class="tag">COLABORACIÓN</span>
+        </div>
+        <img class="hero-img" src="./patrulla.jpg" alt="Unidad de patrulla llegando al punto de intervención" />
+        <div class="kv-grid">
+          <div class="kv">
+            <div class="kv-label">Emplazamiento</div>
+            <div class="kv-val">C/ Joaquín Costa / C/ Burriana</div>
+          </div>
+          <div class="kv">
+            <div class="kv-label">Régimen horario</div>
+            <div class="kv-val">Fuera de ZAS · Fuera de horario</div>
+          </div>
+          <div class="kv">
+            <div class="kv-label">Unidades intervinientes</div>
+            <div class="kv-val">Lobo 40 · Delta 350 · Cobra 50</div>
+          </div>
+          <div class="kv">
+            <div class="kv-label">Terminología operativa</div>
+            <div class="kv-val">«Colaboración» (no «apoyo»)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Malla radio (referencia Ep. 1)</h2>
+          <span class="tag">AUDIO LOCAL</span>
+        </div>
+        <div class="audio-row">
+          <div class="audio-box">
+            <label for="a1">./comunicado_092.mp3 · Solicitud de colaboración</label>
+            <audio id="a1" controls preload="metadata" src="./comunicado_092.mp3"></audio>
+          </div>
+          <div class="audio-box">
+            <label for="a2">./respuesta.mp3 · Responden Delta 350 y Cobra 50</label>
+            <audio id="a2" controls preload="metadata" src="./respuesta.mp3"></audio>
+          </div>
+        </div>
+        <div class="alert-note">
+          Criterio de práctica: antes de acceder a la línea de terraza, asegurar observación previa, reparto claro de binomios y control visual sobre la mesa conflictiva.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Secuencia táctica · Supuesto cerrado</h2>
+        <span class="tag">3 FASES</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Fases del episodio 2">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="fase1">1. Llegada y reparto</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="fase2">2. Entrevista al encargado</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="fase3">3. Mesa del olor / sustancias</button>
+      </div>
+
+      <!-- Fase 1 -->
+      <div class="tab-panel" id="fase1">
+        <div class="scene-box">
+          <p><strong>03:30 h.</strong> A la aproximación, la terraza continúa activa fuera del horario general aplicable. Se aprecian mesas montadas en ambos frentes y clientes consumiendo. En una de las mesas exteriores se percibe un fuerte olor compatible con sustancia estupefaciente.</p>
+          <p>Se mantiene la denominación de <strong>colaboración</strong> entre indicativos y se distribuyen funciones antes de entrar en la zona de mesas:</p>
+        </div>
+
+        <div class="units">
+          <div class="unit-card">
+            <h3>LOBO 40</h3>
+            <p>Dirección de la intervención. Observación previa de la terraza, entrevista al encargado, verificación de licencia y plano visibles, y toma de datos para el acta de ocupación.</p>
+          </div>
+          <div class="unit-card">
+            <h3>DELTA 350</h3>
+            <p>Cobertura de seguridad y control del perímetro exterior. Apoyo en la medición de tramos, fachada, abotonado podotáctil y separaciones libres de paso.</p>
+          </div>
+          <div class="unit-card">
+            <h3>COBRA 50</h3>
+            <p>Control visual e intervención sobre la mesa del olor/sustancias. Identificación ordenada de ocupantes, registro superficial preventivo si procede y aseguramiento de indicios.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fase 2 -->
+      <div class="tab-panel" id="fase2" hidden>
+        <div class="scene-box">
+          <p>Con el perímetro estabilizado, <strong>Lobo 40</strong> requiere la presencia del encargado en la zona de fachada para iniciar la comprobación documental y de ocupación real.</p>
+        </div>
+
+        <div class="dialogue">
+          <div class="line">
+            <span class="speaker">Lobo 40</span>
+            Buenas noches. Solicitamos colaboración para la inspección de la terraza. Necesitamos comprobar en este momento la <strong>licencia</strong> y el <strong>plano de terraza</strong> visibles, así como si dispone de autorización fehaciente que permita ocupar más fachada de la inicialmente concedida.
+          </div>
+          <div class="line warn">
+            <span class="speaker">Encargado</span>
+            «El plano está dentro, lo saco ahora… Pensaba que a esta hora ya no hacía falta recoger porque la gente está terminando la copa. La esquina de Burriana la ponemos siempre así y nunca nos habían dicho nada.»
+          </div>
+          <div class="line">
+            <span class="speaker">Lobo 40</span>
+            La comprobación se realiza sobre lo que está montado y en uso en este momento. Se documentarán por separado las mesas, sillas y clientes en uso, diferenciando cada lado/tramo, la distancia al <strong>abotonado podotáctil</strong>, las separaciones y los metros exactos de exceso.
+          </div>
+        </div>
+      </div>
+
+      <!-- Fase 3 -->
+      <div class="tab-panel" id="fase3" hidden>
+        <div class="scene-box">
+          <p><strong>Cobra 50</strong> se aproxima en binomio a la mesa de donde procede el olor intenso. Un agente realiza el contacto verbal y el otro mantiene cobertura en ángulo abierto sobre las manos de los ocupantes y el entorno inmediato.</p>
+        </div>
+
+        <div class="dialogue">
+          <div class="line danger">
+            <span class="speaker">Cobra 50</span>
+            Buenas noches. Policía Local. Se ha percibido un fuerte olor compatible con sustancia estupefaciente procedente de esta mesa. Les rogamos que mantengan las manos visibles, colaboren con la identificación y nos indiquen si portan o tienen sobre la mesa alguna sustancia sujeta a control.
+          </div>
+          <div class="line warn">
+            <span class="speaker">Ocupantes</span>
+            Uno de los clientes intenta ocultar un envoltorio junto al cenicero mientras otro niega tener relación con el olor y protesta por la actuación a esa hora.
+          </div>
+          <div class="line">
+            <span class="speaker">Cobra 50</span>
+            Se mantiene distancia de seguridad, se neutraliza cualquier intento de ocultación, se procede a la identificación y comprobación correspondiente con proporcionalidad y, en su caso, se extiende la documentación de aprehensión/denuncia que proceda, informando por malla a <strong>Lobo 40</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Anotaciones rápidas de alumno -->
+      <div style="margin-top:16px;">
+        <label for="notasCampo" style="font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">
+          Notas de campo del alumno (no se envían)
+        </label>
+        <textarea id="notasCampo" placeholder="Anota aquí tu reparto, observaciones de licencia/plano, tramos medidos, exceso de ocupación y actuación sobre la mesa..."></textarea>
+      </div>
+
+      <!-- Checklist toggle -->
+      <div class="check-toolbar">
+        <div class="progress-wrap">
+          <span>Progreso contraste:</span>
+          <div class="bar"><span id="progressBar"></span></div>
+          <span id="progressText">0 / 10</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="resetChecksBtn" type="button">Reiniciar marcas</button>
+          <button class="btn btn-primary" id="toggleChecklistBtn2" type="button" aria-expanded="false" aria-controls="checklistContraste">
+            Abrir checklist de contraste
+          </button>
+        </div>
+      </div>
+
+      <!-- Checklist oculto por defecto -->
+      <section id="checklistContraste" hidden>
+        <div class="alert-note" style="margin-top:14px;">
+          <strong>Checklist de contraste (oculto por defecto):</strong> úsalo únicamente al finalizar el ejercicio para comprobar que has cubierto todos los criterios evaluables.
+        </div>
+
+        <div class="checklist-grid" id="checklistItems">
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">1. Terminología correcta: «colaboración»</span>
+              <span class="c-desc">Se solicita y coordina «colaboración» entre indicativos (evitando emplear «apoyo»).</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">2. Reparto claro de binomios</span>
+              <span class="c-desc">Funciones asignadas sin solapamientos entre Lobo 40, Delta 350 y Cobra 50.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">3. Observación previa antes de abordar</span>
+              <span class="c-desc">Valoración inicial de la terraza, afluencia, horario y foco de olor antes del contacto directo.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">4. Licencia y plano visibles</span>
+              <span class="c-desc">Requerimiento y comprobación in situ de la licencia y del plano de terraza expuestos al público.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">5. Verificación de horario (fuera de ZAS)</span>
+              <span class="c-desc">Encuadre correcto en régimen horario general (martes, 03:30 h, fuera de horario).</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">6. Fachada y autorización fehaciente</span>
+              <span class="c-desc">Comprobación de si existe autorización fehaciente para ocupar fachada ajena o adicional.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">7. Abotonado podotáctil y separaciones</span>
+              <span class="c-desc">Respeto de la franja podotáctil, pasos peatonales y separaciones reglamentarias.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">8. Acta de ocupación detallada</span>
+              <span class="c-desc">Recuento exacto de mesas, sillas y clientes en uso, detalle por lado/tramo y metros de exceso.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">9. Entrevista ordenada al encargado</span>
+              <span class="c-desc">Tono firme y técnico, sin entrar en discusiones, dejando constancia de sus manifestaciones.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>
+              <span class="c-title">10. Actuación segura en la mesa del olor/sustancias</span>
+              <span class="c-desc">Cobertura en binomio, control de manos, identificación, aseguramiento de indicios y tramitación correspondiente.</span>
+            </span>
+          </label>
+        </div>
+      </section>
+    </section>
+
+    <footer class="foot">
+      Supuesto práctico cerrado · Academia de inspección · yorchip/lobo40
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Tabs
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach(p => {
+            p.hidden = p.id !== target;
+          });
+        });
+      });
+
+      // Checklist toggle (hidden by default)
+      const checklist = document.getElementById('checklistContraste');
+      const t1 = document.getElementById('toggleChecklistBtn');
+      const t2 = document.getElementById('toggleChecklistBtn2');
+
+      function setChecklistOpen(open) {
+        checklist.hidden = !open;
+        t1.setAttribute('aria-expanded', String(open));
+        t2.setAttribute('aria-expanded', String(open));
+        t1.textContent = open ? 'Ocultar checklist de contraste' : 'Mostrar checklist de contraste';
+        t2.textContent = open ? 'Ocultar checklist de contraste' : 'Abrir checklist de contraste';
+      }
+
+      function toggleChecklist() {
+        setChecklistOpen(checklist.hidden);
+      }
+
+      t1.addEventListener('click', toggleChecklist);
+      t2.addEventListener('click', toggleChecklist);
+
+      // Checklist progress
+      const checks = document.querySelectorAll('#checklistItems input[type="checkbox"]');
+      const bar = document.getElementById('progressBar');
+      const text = document.getElementById('progressText');
+      const resetBtn = document.getElementById('resetChecksBtn');
+
+      function updateProgress() {
+        let done = 0;
+        checks.forEach(c => {
+          const row = c.closest('.check-item');
+          row.classList.toggle('done', c.checked);
+          if (c.checked) done++;
+        });
+        const total = checks.length;
+        bar.style.width = total ? `${(done / total) * 100}%` : '0%';
+        text.textContent = `${done} / ${total}`;
+      }
+
+      checks.forEach(c => c.addEventListener('change', updateProgress));
+      resetBtn.addEventListener('click', () => {
+        checks.forEach(c => { c.checked = false; });
+        updateProgress();
+      });
+
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

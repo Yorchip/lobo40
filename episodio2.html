@@ -30,7 +30,7 @@
     }
 
     .shell {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 16px auto;
       padding: 0 14px 34px;
     }
@@ -100,13 +100,31 @@
       gap: 14px;
     }
 
+    /* Fila superior: ~1/3 terraza a la izquierda, audios en el lateral derecho */
+    .stage-row {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(300px, 2fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .stage-row { grid-template-columns: 1fr; }
+    }
+
+    .media-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
     .viewer-toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
+      gap: 6px;
+      padding: 8px 10px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px 10px 0 0;
@@ -125,8 +143,8 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 6px 11px;
-      font-size: 0.82rem;
+      padding: 5px 9px;
+      font-size: 0.78rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -142,16 +160,16 @@
     }
 
     .zoom-readout {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
-      min-width: 62px;
+      min-width: 52px;
       text-align: center;
     }
 
     .fallback-msg {
-      padding: 14px;
-      font-size: 0.9rem;
+      padding: 12px;
+      font-size: 0.85rem;
       color: var(--warn);
       background: rgba(245, 158, 11, 0.12);
       border-bottom: 1px solid rgba(245, 158, 11, 0.35);
@@ -160,9 +178,10 @@
     .pan-viewport {
       position: relative;
       width: 100%;
-      height: 72vh;
-      min-height: 460px;
-      max-height: 820px;
+      flex: 1;
+      height: 300px;
+      min-height: 260px;
+      max-height: 360px;
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 0 0 10px 10px;
@@ -173,7 +192,7 @@
     }
 
     .console:fullscreen .pan-viewport {
-      height: calc(100vh - 150px);
+      height: calc(100vh - 220px);
       max-height: none;
       border-radius: 10px;
     }
@@ -208,14 +227,14 @@
 
     .tag-overlay {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 8px;
+      right: 8px;
       background: rgba(8, 13, 20, 0.84);
       border: 1px solid rgba(148, 163, 184, 0.35);
       color: #e2e8f0;
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 6px;
-      font-size: 0.76rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       pointer-events: none;
@@ -223,53 +242,35 @@
 
     .hint-overlay {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
+      bottom: 8px;
+      left: 8px;
       background: rgba(8, 13, 20, 0.84);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 6px;
-      font-size: 0.76rem;
+      font-size: 0.7rem;
       pointer-events: none;
     }
 
-    .below-bar {
+    .audio-sidebar {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .toast-status {
-      font-size: 0.8rem;
-      color: var(--accent);
-      min-height: 1.2em;
-    }
-
-    .audio-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      flex-direction: column;
       gap: 12px;
-    }
-
-    @media (max-width: 820px) {
-      .audio-grid { grid-template-columns: 1fr; }
+      justify-content: space-between;
+      min-width: 0;
     }
 
     .audio-panel {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      flex: 1;
+      justify-content: center;
     }
 
     .audio-top {
@@ -277,7 +278,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -290,13 +291,13 @@
     }
 
     .play-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1px solid rgba(56, 189, 248, 0.55);
       background: var(--bg);
       color: var(--accent);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -322,10 +323,28 @@
     }
 
     .time-txt {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+    }
+
+    .below-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .toast-status {
+      font-size: 0.8rem;
+      color: var(--accent);
+      min-height: 1.2em;
     }
 
     .law-drawer {
@@ -499,34 +518,72 @@
       </header>
 
       <div class="body">
-        <div>
-          <div class="viewer-toolbar">
-            <div class="viewer-controls">
-              <button type="button" class="ctrl" id="btnZoomOut" aria-label="Reducir">−</button>
-              <span class="zoom-readout" id="zoomLabel">Ajustar</span>
-              <button type="button" class="ctrl" id="btnZoomIn" aria-label="Ampliar">+</button>
-              <button type="button" class="ctrl" id="btnFit">Ajustar</button>
-              <button type="button" class="ctrl" id="btn100">100% real</button>
-              <button type="button" class="ctrl" data-action="fullscreen">Pantalla completa</button>
+        <div class="stage-row">
+          <div class="media-col">
+            <div class="viewer-toolbar">
+              <div class="viewer-controls">
+                <button type="button" class="ctrl" id="btnZoomOut" aria-label="Reducir">−</button>
+                <span class="zoom-readout" id="zoomLabel">Ajustar</span>
+                <button type="button" class="ctrl" id="btnZoomIn" aria-label="Ampliar">+</button>
+                <button type="button" class="ctrl" id="btnFit">Ajustar</button>
+                <button type="button" class="ctrl" id="btn100">100%</button>
+                <button type="button" class="ctrl" data-action="fullscreen">Pantalla completa</button>
+              </div>
+              <a class="ctrl-link" href="./index.html">← Ep. 1</a>
             </div>
-            <a class="ctrl-link" href="./index.html">← Episodio 1</a>
+
+            <div id="imgFallback" class="fallback-msg" hidden>
+              No se ha podido cargar <code>terraza.jpg</code> desde la raíz del repositorio.
+            </div>
+
+            <div class="pan-viewport" id="viewport" title="Arrastra para moverte · Rueda para ampliar o reducir">
+              <div class="pan-stage" id="stage">
+                <img
+                  id="imgTerraza"
+                  src="./terraza.jpg"
+                  alt="Vista nocturna de PUB INFRA ACTOR con terraza, sombrillas, estufas y abotonado podotáctil"
+                />
+              </div>
+              <div class="tag-overlay">TERRAZA.JPG · 03:35 h</div>
+              <div class="hint-overlay">Rueda / + − · Arrastra · Doble clic 200%</div>
+            </div>
           </div>
 
-          <div id="imgFallback" class="fallback-msg" hidden>
-            No se ha podido cargar <code>terraza.jpg</code> desde la raíz del repositorio.
-          </div>
-
-          <div class="pan-viewport" id="viewport" title="Arrastra para moverte · Rueda para ampliar o reducir">
-            <div class="pan-stage" id="stage">
-              <img
-                id="imgTerraza"
-                src="./terraza.jpg"
-                alt="Vista nocturna de PUB INFRA ACTOR con terraza, sombrillas, estufas y abotonado podotáctil"
-              />
+          <aside class="audio-sidebar" aria-label="Audios de la intervención">
+            <div class="audio-panel">
+              <div class="audio-top">
+                <span><strong>Sala 092</strong> · comunicado_092.mp3</span>
+                <button type="button" class="ctrl" id="reset092">Reiniciar</button>
+              </div>
+              <audio id="audio092" preload="metadata">
+                <source src="./comunicado_092.mp3" type="audio/mpeg" />
+              </audio>
+              <div class="dark-player">
+                <button type="button" class="play-btn" id="play092" aria-label="Reproducir o pausar Sala 092">▶</button>
+                <div class="progress-track" id="track092" aria-label="Progreso Sala 092">
+                  <div class="progress-fill" id="fill092"></div>
+                </div>
+                <span class="time-txt" id="time092">0:00 / 0:00</span>
+              </div>
             </div>
-            <div class="tag-overlay">TERRAZA.JPG · 03:35 h · 12 ºC</div>
-            <div class="hint-overlay">Rueda o + / − para ampliar · Arrastra para recorrer · Doble clic para 200%</div>
-          </div>
+
+            <div class="audio-panel">
+              <div class="audio-top">
+                <span><strong>Respuesta · Lobo 40</strong> · respuesta.mp3</span>
+                <button type="button" class="ctrl" id="resetResp">Reiniciar</button>
+              </div>
+              <audio id="audioResp" preload="metadata">
+                <source src="./respuesta.mp3" type="audio/mpeg" />
+              </audio>
+              <div class="dark-player">
+                <button type="button" class="play-btn" id="playResp" aria-label="Reproducir o pausar respuesta Lobo 40">▶</button>
+                <div class="progress-track" id="trackResp" aria-label="Progreso respuesta Lobo 40">
+                  <div class="progress-fill" id="fillResp"></div>
+                </div>
+                <span class="time-txt" id="timeResp">0:00 / 0:00</span>
+              </div>
+            </div>
+          </aside>
         </div>
 
         <div class="below-bar" id="controlsBelow">
@@ -537,42 +594,6 @@
           </div>
           <span class="toast-status" id="toastStatus" role="status" aria-live="polite"></span>
         </div>
-
-        <section class="audio-grid" aria-label="Audios de la intervención">
-          <div class="audio-panel">
-            <div class="audio-top">
-              <span><strong>Sala 092</strong> · comunicado_092.mp3</span>
-              <button type="button" class="ctrl" id="reset092">Reiniciar</button>
-            </div>
-            <audio id="audio092" preload="metadata">
-              <source src="./comunicado_092.mp3" type="audio/mpeg" />
-            </audio>
-            <div class="dark-player">
-              <button type="button" class="play-btn" id="play092" aria-label="Reproducir o pausar Sala 092">▶</button>
-              <div class="progress-track" id="track092" aria-label="Progreso Sala 092">
-                <div class="progress-fill" id="fill092"></div>
-              </div>
-              <span class="time-txt" id="time092">0:00 / 0:00</span>
-            </div>
-          </div>
-
-          <div class="audio-panel">
-            <div class="audio-top">
-              <span><strong>Aproximación Lobo 40</strong> · respuesta.mp3</span>
-              <button type="button" class="ctrl" id="resetResp">Reiniciar</button>
-            </div>
-            <audio id="audioResp" preload="metadata">
-              <source src="./respuesta.mp3" type="audio/mpeg" />
-            </audio>
-            <div class="dark-player">
-              <button type="button" class="play-btn" id="playResp" aria-label="Reproducir o pausar respuesta Lobo 40">▶</button>
-              <div class="progress-track" id="trackResp" aria-label="Progreso respuesta Lobo 40">
-                <div class="progress-fill" id="fillResp"></div>
-              </div>
-              <span class="time-txt" id="timeResp">0:00 / 0:00</span>
-            </div>
-          </div>
-        </section>
 
         <section id="lawDrawer" class="law-drawer" hidden>
           <h3>Artículo 45. Horarios</h3>
@@ -740,7 +761,6 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
     let tx = 0;
     let ty = 0;
     let dragging = false;
-    let movedDuringDrag = false;
     let startX = 0;
     let startY = 0;
     let toastTimer = null;
@@ -815,7 +835,6 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
 
     viewport.addEventListener('pointerdown', e => {
       dragging = true;
-      movedDuringDrag = false;
       viewport.classList.add('dragging');
       startX = e.clientX - tx;
       startY = e.clientY - ty;
@@ -826,12 +845,9 @@ b) Durante los meses de enero, febrero, noviembre y diciembre: El horario será 
       if (!dragging) return;
       const nx = e.clientX - startX;
       const ny = e.clientY - startY;
-      if (Math.abs(nx - tx) > 4 || Math.abs(ny - ty) > 4) {
-        movedDuringDrag = true;
-        if (mode === 'fit') {
-          mode = 'free';
-          scale = 1.25;
-        }
+      if (mode === 'fit' && (Math.abs(nx - tx) > 4 || Math.abs(ny - ty) > 4)) {
+        mode = 'free';
+        scale = 1.25;
       }
       tx = nx;
       ty = ny;

@@ -186,7 +186,6 @@
 
     .active-caption { color: var(--spot); font-weight: 700; }
 
-    /* Tira de comunicaciones por emisora */
     .radio-card {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -211,6 +210,12 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent);
+    }
+
+    .radio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .radio-grid {
@@ -279,7 +284,23 @@
       color: var(--muted);
     }
 
-    /* Columna derecha: hallazgos */
+    .radio-status {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .radio-status strong { color: var(--accent); }
+
+    audio#radioPlayer {
+      width: 100%;
+      height: 34px;
+    }
+
     .findings-col {
       display: flex;
       flex-direction: column;
@@ -368,7 +389,6 @@
     .finding-inner li { margin-bottom: 6px; }
     .finding-inner p { margin: 10px 0 0; }
 
-    /* Panel de datos del titular y seguro */
     .docs-drawer {
       margin: 0 16px 16px;
       background: var(--panel-2);
@@ -459,7 +479,7 @@
 
                 <g id="camTransform">
                   <image href="./interior.jpg" x="0" y="0" width="1200" height="900" preserveAspectRatio="xMidYMid slice" />
-                  <rect x="0" y="0" width="1200" height="900" fill="rgba(4, 8, 14, 0.62)" mask="url(#spotMask)" />
+                  <rect id="dimRect" x="0" y="0" width="1200" height="900" fill="rgba(4, 8, 14, 0.62)" mask="url(#spotMask)" />
                   <g id="spotHighlights"></g>
                 </g>
               </svg>
@@ -473,11 +493,18 @@
 
           <section class="radio-card" aria-label="Comunicados de emisora en orden">
             <div class="radio-head">
-              <h2>Emisora · Grupo de trabajo 3</h2>
-              <button type="button" class="ctrl" id="btnStopAudio">Detener audio</button>
+              <h2>Emisora · Grupo de trabajo 3 (18 cortes)</h2>
+              <div class="radio-actions">
+                <button type="button" class="ctrl" id="btnPlaySeq">Reproducir todo</button>
+                <button type="button" class="ctrl" id="btnStopAudio">Detener audio</button>
+              </div>
             </div>
             <div class="radio-grid" id="radioGrid"></div>
-            <audio id="radioPlayer" preload="none"></audio>
+            <div class="radio-status">
+              <span id="radioNow">Listo · Selecciona un corte o reproduce en secuencia</span>
+              <span id="radioFile">0 / 18</span>
+            </div>
+            <audio id="radioPlayer" controls preload="metadata"></audio>
           </section>
         </div>
 
@@ -539,14 +566,14 @@
             </div>
           </article>
 
-          <article class="finding-item" data-view="200,290,220,220" data-caption="5. PCI correcta (extintores y señalización)" data-spots='[{"x":270,"y":350,"w":85,"h":90}]'>
+          <article class="finding-item" data-no-spot="true" data-caption="5. PCI · Sin marcas en la fotografía (constatación documental)">
             <button type="button" class="finding-trigger" aria-expanded="false">
               <span>5. Protección contra incendios (PCI)</span>
               <span class="finding-badge ok">En regla</span>
             </button>
             <div class="finding-panel">
               <div class="finding-inner">
-                <p>Los extintores se encuentran bien ubicados y con el retimbrado en regla; la señalización de evacuación y las luces de emergencia funcionan correctamente.</p>
+                <p>Los extintores se encuentran bien ubicados y con el retimbrado en regla; la señalización de evacuación y las luces de emergencia funcionan correctamente. <em>No se señala ningún punto en la imagen (el pictograma visible está demasiado alto y mal ubicado para tomarlo como referencia de extintor).</em></p>
               </div>
             </div>
           </article>
@@ -561,6 +588,22 @@
                 <ul>
                   <li>Aseos sucios, sin papel higiénico ni jabón; urinario de caballeros cubierto con bolsa y cartel de «Estropeado».</li>
                   <li>Acceso con <strong>3 escalones sin rampa</strong> y sin aseo adaptado (transmisión de licencia antigua).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding-item" data-no-spot="true" data-caption="7. Novedades de emisora · Recuento, actas y cierre POLO">
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>7. Novedades externas, actas y cierre</span>
+              <span class="finding-badge warn">Cierre</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <ul>
+                  <li><strong>Delta 350:</strong> 20 personas, 8 mesas, 25 sillas, 3 sombrillas y 3 estufas (2 pegadas a fachada); ~10 m² de exceso condicionado a licencia (4 m² patio + ~6 m² banda/podotáctil).</li>
+                  <li><strong>Cobra 50:</strong> 3 actas (tenencia, consumo de drogas y portar armas en lugares no habilitados).</li>
+                  <li><strong>Cierre a POLO:</strong> recogida final y cierre de actividad fuera de horario; denuncias por ocupación, acústica e infracciones graves y leves.</li>
                 </ul>
               </div>
             </div>
@@ -585,7 +628,7 @@
           <ul>
             <li><strong>Capital contratado:</strong> 300.000 € (insuficiente para el aforo autorizado de 70 personas).</li>
             <li><strong>Sublímite por víctima:</strong> 150.000 €.</li>
-            <li><strong>Negativa final:</strong> el titular no quiere retirar la terraza ni cerrar por horario («dice que le compensa»).</li>
+            <li><strong>Negativa inicial / cierre:</strong> reticencias a retirar la terraza y cerrar por horario; finalmente se recoge terraza y cierra actividad.</li>
           </ul>
           <div class="ins-preview">
             Cuando subas la imagen del seguro (p. ej. <code>seguro.jpg</code>), puedes enlazarla aquí para que el alumno visualice el capital y el sublímite.
@@ -604,6 +647,7 @@
     const camTransform = document.getElementById('camTransform');
     const maskHoles = document.getElementById('maskHoles');
     const spotHighlights = document.getElementById('spotHighlights');
+    const dimRect = document.getElementById('dimRect');
     const activeCaption = document.getElementById('activeCaption');
     const btnOverview = document.getElementById('btnOverview');
     const btnToggleDocs = document.getElementById('btnToggleDocs');
@@ -613,7 +657,7 @@
     const VW = 1200;
     const VH = 900;
 
-    function setCamera(viewBoxStr, spots, caption) {
+    function setCamera(viewBoxStr, spots, caption, dimScene = true) {
       const [vx, vy, vw, vh] = viewBoxStr.split(',').map(Number);
       const scale = Math.min(VW / vw, VH / vh);
       const tx = (VW - vw * scale) / 2 - vx * scale;
@@ -622,6 +666,7 @@
 
       maskHoles.innerHTML = '';
       spotHighlights.innerHTML = '';
+      dimRect.style.opacity = dimScene ? '1' : '0';
 
       (spots || []).forEach(s => {
         const hole = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -651,7 +696,7 @@
         it.classList.remove('is-open');
         it.querySelector('.finding-trigger').setAttribute('aria-expanded', 'false');
       });
-      setCamera('0,0,1200,900', [], 'Plano general · Pulsa una observación o reproduce emisora');
+      setCamera('0,0,1200,900', [], 'Plano general · Pulsa una observación o reproduce emisora', false);
       btnOverview.classList.add('active');
     }
 
@@ -667,7 +712,11 @@
           item.classList.add('is-open');
           btn.setAttribute('aria-expanded', 'true');
           btnOverview.classList.remove('active');
-          setCamera(item.dataset.view, JSON.parse(item.dataset.spots || '[]'), item.dataset.caption);
+          if (item.dataset.noSpot === 'true') {
+            setCamera('0,0,1200,900', [], item.dataset.caption, false);
+          } else {
+            setCamera(item.dataset.view, JSON.parse(item.dataset.spots || '[]'), item.dataset.caption, true);
+          }
         } else {
           showOverview();
         }
@@ -683,36 +732,76 @@
       btnToggleDocs.classList.toggle('active', willShow);
     });
 
-    // Emisora: 10 cortes MP3 ordenados (ajusta ruta/nombres si los subiste a otra carpeta)
     const audioClips = [
-      { file: './00.mp3', title: '1. Entrada y puerta falcada', sub: 'Lobo 40 móvil' },
-      { file: './00b.mp3', title: '2. Cartelería y horario', sub: 'Lobo 40 móvil' },
-      { file: './02.mp3', title: '3. Reparto y recuento', sub: 'Cobertura exterior' },
-      { file: './02a.mp3', title: '4. Terraza sin marcar', sub: 'Fachada y zaguán' },
-      { file: './02c.mp3', title: '5. Mesa / petardos y colilla', sub: 'Seguimiento' },
-      { file: './03.mp3', title: '6. Fumar junto a camarero', sub: 'Cobra 50' },
-      { file: './03a.mp3', title: '7. Drogas y espray 4/2015', sub: 'Cobra 50' },
-      { file: './03b.mp3', title: '8. Salida e identificados', sub: 'Cobra 50' },
-      { file: './04_constantino.mp3', title: '9. Aseos, carteles y pub', sub: 'Interior' },
-      { file: './04_constb.mp3', title: '10. Seguro y negativa', sub: 'Cierre hacia POLO' }
+      { file: './00.mp3', title: '00 · Entrada y puerta falcada', sub: 'Lobo 40 móvil' },
+      { file: './00b.mp3', title: '00b · Cartelería y horario', sub: 'Lobo 40 móvil' },
+      { file: './02.mp3', title: '02 · Reparto y recuento', sub: 'Cobertura exterior' },
+      { file: './02a.mp3', title: '02a · Terraza sin marcar', sub: 'Fachada y zaguán' },
+      { file: './02c.mp3', title: '02c · Mesa / petardos y colilla', sub: 'Seguimiento' },
+      { file: './03.mp3', title: '03 · Fumar junto a camarero', sub: 'Cobra 50' },
+      { file: './03a.mp3', title: '03a · Drogas y espray 4/2015', sub: 'Cobra 50' },
+      { file: './03b.mp3', title: '03b · Salida e identificados', sub: 'Cobra 50' },
+      { file: './04_constantino.mp3', title: '04_constantino · Aseos y pub', sub: 'Interior' },
+      { file: './04_constb.mp3', title: '04_constb · Seguro y negativa', sub: 'Previo cierre' },
+      { file: './05.mp3', title: '05 · Recuento Delta 350', sub: 'Mesas, sillas y estufas' },
+      { file: './05a.mp3', title: '05a · Superficie no verificable', sub: 'Sin plano ni marcas' },
+      { file: './05b.mp3', title: '05b · Excesos patio y banda', sub: '4 m² + ~6 m²' },
+      { file: './05c.mp3', title: '05c · Exceso condicionado', sub: '~10 m² con licencia' },
+      { file: './07a.mp3', title: '07a · Cierre a POLO (denuncias)', sub: 'Lobo 40' },
+      { file: './07a1.mp3', title: '07a1 · Recogida y cierre', sub: 'Fuera de horario' },
+      { file: './07a2.mp3', title: '07a2 · 3 actas Cobra 50', sub: 'Drogas y armas' },
+      { file: './08.mp3', title: '08 · Confirmación de Sala', sub: 'Unidades disponibles' }
     ];
 
     const radioGrid = document.getElementById('radioGrid');
     const radioPlayer = document.getElementById('radioPlayer');
+    const radioNow = document.getElementById('radioNow');
+    const radioFile = document.getElementById('radioFile');
+    const btnPlaySeq = document.getElementById('btnPlaySeq');
     const btnStopAudio = document.getElementById('btnStopAudio');
-    let currentPill = null;
 
-    function stopAll() {
-      radioPlayer.pause();
-      radioPlayer.currentTime = 0;
-      if (currentPill) {
-        currentPill.classList.remove('playing');
-        currentPill.querySelector('.play-btn').textContent = '▶';
-        currentPill = null;
+    let currentIndex = -1;
+    let sequenceMode = false;
+    const pills = [];
+
+    function updateAudioUI() {
+      pills.forEach((p, idx) => {
+        const active = idx === currentIndex && !radioPlayer.paused;
+        p.classList.toggle('playing', active);
+        p.querySelector('.play-btn').textContent = active ? '■' : '▶';
+      });
+      if (currentIndex >= 0) {
+        const clip = audioClips[currentIndex];
+        radioNow.innerHTML = `Reproduciendo: <strong>${clip.title}</strong>${sequenceMode ? ' · Secuencia' : ''}`;
+        radioFile.textContent = `${currentIndex + 1} / ${audioClips.length}`;
+      } else {
+        radioNow.textContent = 'Listo · Selecciona un corte o reproduce en secuencia';
+        radioFile.textContent = `0 / ${audioClips.length}`;
       }
     }
 
-    audioClips.forEach(clip => {
+    function playClip(index, seq = false) {
+      sequenceMode = seq;
+      currentIndex = index;
+      const clip = audioClips[index];
+      radioPlayer.src = clip.file;
+      updateAudioUI();
+      radioPlayer.play().catch(() => {
+        stopAll();
+        radioNow.textContent = `No se pudo cargar ${clip.file} (revisa ruta o nombre en GitHub)`;
+      });
+    }
+
+    function stopAll() {
+      sequenceMode = false;
+      currentIndex = -1;
+      radioPlayer.pause();
+      radioPlayer.removeAttribute('src');
+      radioPlayer.load();
+      updateAudioUI();
+    }
+
+    audioClips.forEach((clip, idx) => {
       const pill = document.createElement('div');
       pill.className = 'audio-pill';
       pill.innerHTML = `
@@ -724,23 +813,31 @@
       `;
 
       pill.addEventListener('click', () => {
-        if (currentPill === pill && !radioPlayer.paused) {
+        if (currentIndex === idx && !radioPlayer.paused) {
           stopAll();
           return;
         }
-        stopAll();
-        currentPill = pill;
-        pill.classList.add('playing');
-        pill.querySelector('.play-btn').textContent = '■';
-        radioPlayer.src = clip.file;
-        radioPlayer.play().catch(() => stopAll());
+        playClip(idx, false);
       });
 
+      pills.push(pill);
       radioGrid.appendChild(pill);
     });
 
-    radioPlayer.addEventListener('ended', stopAll);
+    btnPlaySeq.addEventListener('click', () => playClip(0, true));
     btnStopAudio.addEventListener('click', stopAll);
+
+    radioPlayer.addEventListener('play', updateAudioUI);
+    radioPlayer.addEventListener('pause', () => {
+      if (currentIndex >= 0) updateAudioUI();
+    });
+    radioPlayer.addEventListener('ended', () => {
+      if (sequenceMode && currentIndex + 1 < audioClips.length) {
+        playClip(currentIndex + 1, true);
+      } else {
+        stopAll();
+      }
+    });
 
     showOverview();
   </script>

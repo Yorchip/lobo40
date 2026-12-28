@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interior del local · Lobo 40 · Inspección y emisora</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d14;
+      --panel: #0f1722;
+      --panel-2: #162030;
+      --text: #e6edf5;
+      --muted: #93a6bc;
+      --accent: #38bdf8;
+      --spot: #facc15;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+      --border: #243347;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .shell {
+      max-width: 1260px;
+      margin: 16px auto;
+      padding: 0 14px 42px;
+    }
+
+    .console {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, #131e2e, #0e1622);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .shield {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      background: radial-gradient(circle at 35% 30%, #1d3557, #0b1320);
+      display: grid;
+      place-items: center;
+      color: #facc15;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-weight: 800; letter-spacing: 0.04em; font-size: 1rem; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    a.ctrl-link, button.ctrl {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    a.ctrl-link:hover, button.ctrl:hover, button.ctrl.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    a.ctrl-link.accent-link {
+      border-color: var(--spot);
+      color: var(--spot);
+      font-weight: 700;
+    }
+
+    .layout {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .stage-col { position: static; }
+    }
+
+    .stage-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #05080c;
+      overflow: hidden;
+    }
+
+    .cam-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #camTransform {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 0 0;
+    }
+
+    .spot-shape {
+      fill: none;
+      stroke: var(--spot);
+      stroke-width: 5;
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.85));
+    }
+
+    .ai-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(8, 13, 20, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: #e2e8f0;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .active-caption { color: var(--spot); font-weight: 700; }
+
+    /* Tira de comunicaciones por emisora */
+    .radio-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .radio-head h2 {
+      margin: 0;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .radio-grid { grid-template-columns: 1fr; }
+    }
+
+    .audio-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .audio-pill:hover, .audio-pill.playing {
+      border-color: var(--accent);
+    }
+
+    .play-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: var(--bg);
+      color: var(--accent);
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .audio-pill.playing .play-btn {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .audio-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .audio-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Columna derecha: hallazgos */
+    .findings-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .finding-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .finding-item.is-open {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .finding-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-size: 0.89rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .finding-trigger:hover { color: var(--accent); }
+
+    .finding-badge {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .finding-badge.ok {
+      color: var(--ok);
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .finding-badge.warn {
+      color: var(--warn);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .finding-item.is-open .finding-badge {
+      color: var(--spot);
+      border-color: rgba(250, 204, 21, 0.5);
+    }
+
+    .finding-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .finding-item.is-open .finding-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .finding-inner {
+      overflow: hidden;
+      padding: 0 14px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .finding-item.is-open .finding-inner {
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(36, 51, 71, 0.75);
+    }
+
+    .finding-inner ul { margin: 10px 0 0; padding-left: 18px; }
+    .finding-inner li { margin-bottom: 6px; }
+    .finding-inner p { margin: 10px 0 0; }
+
+    /* Panel de datos del titular y seguro */
+    .docs-drawer {
+      margin: 0 16px 16px;
+      background: var(--panel-2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .docs-drawer { grid-template-columns: 1fr; }
+    }
+
+    .doc-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+    }
+
+    .doc-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .doc-box ul { margin: 0; padding-left: 18px; }
+    .doc-box li { margin-bottom: 5px; }
+
+    .ins-preview {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px dashed rgba(245, 158, 11, 0.55);
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 0.8rem;
+      color: var(--warn);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #0a1018;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="console">
+      <header class="top-bar">
+        <div class="brand">
+          <div class="shield">PLV</div>
+          <div>
+            <div class="brand-title">POLICÍA LOCAL · CURSO DE INSPECCIÓN</div>
+            <div class="brand-sub">INTERIOR DEL LOCAL · PUB INFRA ACTOR · COMUNICACIONES EN DIRECTO</div>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <a class="ctrl-link" href="./resolucion_ep2.html">← Terraza (Parte 1)</a>
+          <button type="button" class="ctrl" id="btnToggleDocs" aria-expanded="false">Titular y seguro</button>
+          <a class="ctrl-link accent-link" href="./resolucion_ep2_acta.html">Ir al acta (Parte 2) →</a>
+        </div>
+      </header>
+
+      <div class="layout">
+        <div class="stage-col">
+          <div class="stage-card">
+            <div class="stage-frame">
+              <svg id="camSvg" class="cam-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet" aria-label="Visor de inspección del interior del local">
+                <defs>
+                  <mask id="spotMask">
+                    <rect x="0" y="0" width="1200" height="900" fill="white" />
+                    <g id="maskHoles"></g>
+                  </mask>
+                </defs>
+
+                <g id="camTransform">
+                  <image href="./interior.jpg" x="0" y="0" width="1200" height="900" preserveAspectRatio="xMidYMid slice" />
+                  <rect x="0" y="0" width="1200" height="900" fill="rgba(4, 8, 14, 0.62)" mask="url(#spotMask)" />
+                  <g id="spotHighlights"></g>
+                </g>
+              </svg>
+              <span class="ai-badge">INTERIOR.JPG · (generada por IA)</span>
+            </div>
+            <div class="stage-bar">
+              <span class="active-caption" id="activeCaption">Plano general · Pulsa una observación o reproduce emisora</span>
+              <button type="button" class="ctrl" id="btnOverview">Vista general</button>
+            </div>
+          </div>
+
+          <section class="radio-card" aria-label="Comunicados de emisora en orden">
+            <div class="radio-head">
+              <h2>Emisora · Grupo de trabajo 3</h2>
+              <button type="button" class="ctrl" id="btnStopAudio">Detener audio</button>
+            </div>
+            <div class="radio-grid" id="radioGrid"></div>
+            <audio id="radioPlayer" preload="none"></audio>
+          </section>
+        </div>
+
+        <div class="findings-col" id="findingsList">
+          <article class="finding-item" data-view="600,320,300,360" data-caption="1. Puerta principal falcada (permanentemente abierta)" data-spots='[{"x":650,"y":375,"w":190,"h":230}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>1. Puerta principal falcada</span>
+              <span class="finding-badge warn">Acceso</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <p>Antes de entrar se constata que la puerta principal permanece abierta de forma continua, <strong>falcada</strong> para impedir su cierre automático, transmitiendo sonido y actividad directamente al exterior.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding-item" data-view="780,140,400,360" data-caption="2. Ausencia de cartelería obligatoria" data-spots='[{"x":865,"y":205,"w":295,"h":215}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>2. Cartelería obligatoria ausente</span>
+              <span class="finding-badge warn">Sin exponer</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <ul>
+                  <li><strong>Exterior/puerta:</strong> Sin cartel de horario de apertura y cierre, sin licencia de terraza ni plano.</li>
+                  <li><strong>Interior:</strong> Sin prohibición de venta de alcohol a menores, sin cartel de prohibición de fumar (sin máquina de tabaco), sin anuncio de hojas de reclamaciones (sí dispone de hojas físicas) y sin datos de contacto del titular.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding-item" data-view="320,250,240,220" data-caption="3. TV con MTV y altavoces sin limitador" data-spots='[{"x":375,"y":330,"w":115,"h":85},{"x":600,"y":225,"w":55,"h":55}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>3. TV con vídeos musicales sin limitador</span>
+              <span class="finding-badge warn">Acústica</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <ul>
+                  <li>Televisor sintonizado en canal musical (MTV) a volumen bajo, pero <strong>sin limitador ni corte de sonido</strong> (regulable a voluntad con mando a distancia).</li>
+                  <li>No dispone de estudio acústico ni de auditoría acústica.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding-item" data-view="40,340,460,420" data-caption="4. Actividad ejercida vs. licencia de bar" data-spots='[{"x":100,"y":440,"w":300,"h":240}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>4. Actividad real vs. título habilitante</span>
+              <span class="finding-badge warn">Bar / Pub</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <ul>
+                  <li>Resguardo de registro de entrada (hace 4 meses) por cambio de titularidad como <strong>«Bar sin ambientación musical»</strong> (aforo 70).</li>
+                  <li>Solo sirven copas y refrescos: carecen de cocina, comida y servicio de café. Apariencia de pub.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding-item" data-view="200,290,220,220" data-caption="5. PCI correcta (extintores y señalización)" data-spots='[{"x":270,"y":350,"w":85,"h":90}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>5. Protección contra incendios (PCI)</span>
+              <span class="finding-badge ok">En regla</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <p>Los extintores se encuentran bien ubicados y con el retimbrado en regla; la señalización de evacuación y las luces de emergencia funcionan correctamente.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding-item" data-view="180,330,300,320" data-caption="6. Aseos y accesibilidad (fondo del local)" data-spots='[{"x":265,"y":405,"w":115,"h":150}]'>
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>6. Aseos, higiene y accesibilidad</span>
+              <span class="finding-badge warn">Contraste</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <ul>
+                  <li>Aseos sucios, sin papel higiénico ni jabón; urinario de caballeros cubierto con bolsa y cartel de «Estropeado».</li>
+                  <li>Acceso con <strong>3 escalones sin rampa</strong> y sin aseo adaptado (transmisión de licencia antigua).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <section id="docsDrawer" class="docs-drawer" hidden>
+        <div class="doc-box">
+          <h3>Titular y documentación exhibida</h3>
+          <ul>
+            <li><strong>Titular:</strong> JOSÉ INVENTADO GARCÍA (DNI <code>12345678-E</code>).</li>
+            <li><strong>Mercantil:</strong> INFRA ACTOR S.L. (CIF <code>B12345678</code>).</li>
+            <li><strong>Domicilio / Tel.:</strong> C/ Joaquín Costa, nº 99, bajo izq. · <code>612345678</code>.</li>
+            <li><strong>Terraza:</strong> manifiesta que toda la documentación la tiene su gestor.</li>
+            <li><strong>Título:</strong> cambio de titularidad por registro hace 4 meses (<em>Bar sin ambientación musical</em>, aforo 70).</li>
+          </ul>
+        </div>
+
+        <div class="doc-box">
+          <h3>Seguro de RC (Incorrecto)</h3>
+          <ul>
+            <li><strong>Capital contratado:</strong> 300.000 € (insuficiente para el aforo autorizado de 70 personas).</li>
+            <li><strong>Sublímite por víctima:</strong> 150.000 €.</li>
+            <li><strong>Negativa final:</strong> el titular no quiere retirar la terraza ni cerrar por horario («dice que le compensa»).</li>
+          </ul>
+          <div class="ins-preview">
+            Cuando subas la imagen del seguro (p. ej. <code>seguro.jpg</code>), puedes enlazarla aquí para que el alumno visualice el capital y el sublímite.
+          </div>
+        </div>
+      </section>
+
+      <footer class="status-bar">
+        <span>Inspección interior · Lobo 40 · Grupo de trabajo 3</span>
+        <a class="ctrl-link" href="./resolucion_ep2_acta.html">Continuar al acta (Parte 2) →</a>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const camTransform = document.getElementById('camTransform');
+    const maskHoles = document.getElementById('maskHoles');
+    const spotHighlights = document.getElementById('spotHighlights');
+    const activeCaption = document.getElementById('activeCaption');
+    const btnOverview = document.getElementById('btnOverview');
+    const btnToggleDocs = document.getElementById('btnToggleDocs');
+    const docsDrawer = document.getElementById('docsDrawer');
+    const items = [...document.querySelectorAll('.finding-item')];
+
+    const VW = 1200;
+    const VH = 900;
+
+    function setCamera(viewBoxStr, spots, caption) {
+      const [vx, vy, vw, vh] = viewBoxStr.split(',').map(Number);
+      const scale = Math.min(VW / vw, VH / vh);
+      const tx = (VW - vw * scale) / 2 - vx * scale;
+      const ty = (VH - vh * scale) / 2 - vy * scale;
+      camTransform.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+
+      maskHoles.innerHTML = '';
+      spotHighlights.innerHTML = '';
+
+      (spots || []).forEach(s => {
+        const hole = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        hole.setAttribute('x', s.x);
+        hole.setAttribute('y', s.y);
+        hole.setAttribute('width', s.w);
+        hole.setAttribute('height', s.h);
+        hole.setAttribute('rx', 14);
+        hole.setAttribute('fill', 'black');
+        maskHoles.appendChild(hole);
+
+        const ring = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        ring.setAttribute('x', s.x);
+        ring.setAttribute('y', s.y);
+        ring.setAttribute('width', s.w);
+        ring.setAttribute('height', s.h);
+        ring.setAttribute('rx', 14);
+        ring.setAttribute('class', 'spot-shape');
+        spotHighlights.appendChild(ring);
+      });
+
+      activeCaption.textContent = caption;
+    }
+
+    function showOverview() {
+      items.forEach(it => {
+        it.classList.remove('is-open');
+        it.querySelector('.finding-trigger').setAttribute('aria-expanded', 'false');
+      });
+      setCamera('0,0,1200,900', [], 'Plano general · Pulsa una observación o reproduce emisora');
+      btnOverview.classList.add('active');
+    }
+
+    items.forEach(item => {
+      const btn = item.querySelector('.finding-trigger');
+      btn.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
+        items.forEach(it => {
+          it.classList.remove('is-open');
+          it.querySelector('.finding-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          btnOverview.classList.remove('active');
+          setCamera(item.dataset.view, JSON.parse(item.dataset.spots || '[]'), item.dataset.caption);
+        } else {
+          showOverview();
+        }
+      });
+    });
+
+    btnOverview.addEventListener('click', showOverview);
+
+    btnToggleDocs.addEventListener('click', () => {
+      const willShow = docsDrawer.hidden;
+      docsDrawer.hidden = !willShow;
+      btnToggleDocs.setAttribute('aria-expanded', String(willShow));
+      btnToggleDocs.classList.toggle('active', willShow);
+    });
+
+    // Emisora: 10 cortes MP3 ordenados (ajusta ruta/nombres si los subiste a otra carpeta)
+    const audioClips = [
+      { file: './00.mp3', title: '1. Entrada y puerta falcada', sub: 'Lobo 40 móvil' },
+      { file: './00b.mp3', title: '2. Cartelería y horario', sub: 'Lobo 40 móvil' },
+      { file: './02.mp3', title: '3. Reparto y recuento', sub: 'Cobertura exterior' },
+      { file: './02a.mp3', title: '4. Terraza sin marcar', sub: 'Fachada y zaguán' },
+      { file: './02c.mp3', title: '5. Mesa / petardos y colilla', sub: 'Seguimiento' },
+      { file: './03.mp3', title: '6. Fumar junto a camarero', sub: 'Cobra 50' },
+      { file: './03a.mp3', title: '7. Drogas y espray 4/2015', sub: 'Cobra 50' },
+      { file: './03b.mp3', title: '8. Salida e identificados', sub: 'Cobra 50' },
+      { file: './04_constantino.mp3', title: '9. Aseos, carteles y pub', sub: 'Interior' },
+      { file: './04_constb.mp3', title: '10. Seguro y negativa', sub: 'Cierre hacia POLO' }
+    ];
+
+    const radioGrid = document.getElementById('radioGrid');
+    const radioPlayer = document.getElementById('radioPlayer');
+    const btnStopAudio = document.getElementById('btnStopAudio');
+    let currentPill = null;
+
+    function stopAll() {
+      radioPlayer.pause();
+      radioPlayer.currentTime = 0;
+      if (currentPill) {
+        currentPill.classList.remove('playing');
+        currentPill.querySelector('.play-btn').textContent = '▶';
+        currentPill = null;
+      }
+    }
+
+    audioClips.forEach(clip => {
+      const pill = document.createElement('div');
+      pill.className = 'audio-pill';
+      pill.innerHTML = `
+        <button type="button" class="play-btn" aria-label="Reproducir ${clip.title}">▶</button>
+        <div class="audio-meta">
+          <span class="audio-title">${clip.title}</span>
+          <span class="audio-sub">${clip.sub}</span>
+        </div>
+      `;
+
+      pill.addEventListener('click', () => {
+        if (currentPill === pill && !radioPlayer.paused) {
+          stopAll();
+          return;
+        }
+        stopAll();
+        currentPill = pill;
+        pill.classList.add('playing');
+        pill.querySelector('.play-btn').textContent = '■';
+        radioPlayer.src = clip.file;
+        radioPlayer.play().catch(() => stopAll());
+      });
+
+      radioGrid.appendChild(pill);
+    });
+
+    radioPlayer.addEventListener('ended', stopAll);
+    btnStopAudio.addEventListener('click', stopAll);
+
+    showOverview();
+  </script>
+</body>
+</html>

@@ -15,6 +15,7 @@
       --accent: #38bdf8;
       --spot: #facc15;
       --warn: #f59e0b;
+      --danger: #f87171;
       --ok: #22c55e;
       --border: #243347;
     }
@@ -104,7 +105,7 @@
     .layout {
       padding: 16px;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1.05fr);
       gap: 16px;
       align-items: start;
     }
@@ -307,6 +308,19 @@
       gap: 10px;
     }
 
+    .section-kicker {
+      margin: 8px 0 2px;
+      padding: 6px 10px;
+      border-left: 3px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      border-radius: 0 7px 7px 0;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
     .finding-item {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -331,7 +345,7 @@
       align-items: center;
       gap: 10px;
       text-align: left;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -358,6 +372,11 @@
       border-color: rgba(245, 158, 11, 0.45);
     }
 
+    .finding-badge.danger {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
     .finding-item.is-open .finding-badge {
       color: var(--spot);
       border-color: rgba(250, 204, 21, 0.5);
@@ -376,7 +395,7 @@
     .finding-inner {
       overflow: hidden;
       padding: 0 14px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text);
     }
 
@@ -385,9 +404,16 @@
       border-top: 1px solid rgba(36, 51, 71, 0.75);
     }
 
-    .finding-inner ul { margin: 10px 0 0; padding-left: 18px; }
-    .finding-inner li { margin-bottom: 6px; }
+    .finding-inner ul, .finding-inner ol { margin: 10px 0 0; padding-left: 18px; }
+    .finding-inner li { margin-bottom: 7px; }
     .finding-inner p { margin: 10px 0 0; }
+
+    .doc-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .docs-drawer {
       margin: 0 16px 16px;
@@ -410,10 +436,13 @@
       border-radius: 10px;
       padding: 12px 14px;
       font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .doc-box h3 {
-      margin: 0 0 8px;
+      margin: 0;
       font-size: 0.84rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -423,14 +452,84 @@
     .doc-box ul { margin: 0; padding-left: 18px; }
     .doc-box li { margin-bottom: 5px; }
 
-    .ins-preview {
-      margin-top: 10px;
-      padding: 10px;
-      border: 1px dashed rgba(245, 158, 11, 0.55);
+    .doc-thumb-btn {
+      padding: 0;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      background: rgba(245, 158, 11, 0.08);
-      font-size: 0.8rem;
-      color: var(--warn);
+      overflow: hidden;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .doc-thumb-btn:hover { border-color: var(--spot); }
+
+    .doc-thumb-btn img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .doc-thumb-cap {
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      color: var(--spot);
+      font-weight: 700;
+      background: var(--panel-2);
+    }
+
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 8, 14, 0.88);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .doc-modal-card {
+      width: min(860px, 100%);
+      max-height: 92vh;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .doc-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--spot);
+    }
+
+    .doc-modal-body {
+      padding: 14px;
+      overflow: auto;
+      display: grid;
+      place-items: center;
+      background: #05080c;
+    }
+
+    .doc-modal-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
     }
 
     .status-bar {
@@ -455,11 +554,13 @@
           <div class="shield">PLV</div>
           <div>
             <div class="brand-title">POLICÍA LOCAL · CURSO DE INSPECCIÓN</div>
-            <div class="brand-sub">INTERIOR DEL LOCAL · PUB INFRA ACTOR · COMUNICACIONES EN DIRECTO</div>
+            <div class="brand-sub">INTERIOR DEL LOCAL · PUB INFRA ACTOR · COMUNICACIONES Y CALIFICACIÓN JURÍDICA</div>
           </div>
         </div>
         <div class="nav-actions">
           <a class="ctrl-link" href="./resolucion_ep2.html">← Terraza (Parte 1)</a>
+          <button type="button" class="ctrl" data-open-doc="./licencia.jpeg" data-doc-title="Registro de entrada · Cambio de titularidad (aforo 70)">Licencia / Registro</button>
+          <button type="button" class="ctrl" data-open-doc="./seguroRC.jpeg" data-doc-title="Póliza RC · Capital 300.000 € / Sublímite 150.000 €">Seguro RC</button>
           <button type="button" class="ctrl" id="btnToggleDocs" aria-expanded="false">Titular y seguro</button>
           <a class="ctrl-link accent-link" href="./resolucion_ep2_acta.html">Ir al acta (Parte 2) →</a>
         </div>
@@ -486,7 +587,7 @@
               <span class="ai-badge">INTERIOR.JPG · (generada por IA)</span>
             </div>
             <div class="stage-bar">
-              <span class="active-caption" id="activeCaption">Plano general · Pulsa una observación o reproduce emisora</span>
+              <span class="active-caption" id="activeCaption">Plano general · Pulsa una observación o bloque de infracciones</span>
               <button type="button" class="ctrl" id="btnOverview">Vista general</button>
             </div>
           </div>
@@ -509,101 +610,157 @@
         </div>
 
         <div class="findings-col" id="findingsList">
-          <article class="finding-item" data-view="600,320,300,360" data-caption="1. Puerta principal falcada (permanentemente abierta)" data-spots='[{"x":650,"y":375,"w":190,"h":230}]'>
+          <div class="section-kicker">Visor fotográfico · Hallazgos principales</div>
+
+          <article class="finding-item" data-view="600,320,300,360" data-caption="Puerta principal falcada (permanentemente abierta)" data-spots='[{"x":650,"y":375,"w":190,"h":230}]'>
             <button type="button" class="finding-trigger" aria-expanded="false">
-              <span>1. Puerta principal falcada</span>
+              <span>Puerta principal falcada</span>
               <span class="finding-badge warn">Acceso</span>
             </button>
             <div class="finding-panel">
               <div class="finding-inner">
-                <p>Antes de entrar se constata que la puerta principal permanece abierta de forma continua, <strong>falcada</strong> para impedir su cierre automático, transmitiendo sonido y actividad directamente al exterior.</p>
+                <p>La puerta principal permanece abierta de forma continua, <strong>falcada</strong> para impedir su cierre automático, transmitiendo sonido y actividad directamente al exterior.</p>
               </div>
             </div>
           </article>
 
-          <article class="finding-item" data-view="780,140,400,360" data-caption="2. Ausencia de cartelería obligatoria" data-spots='[{"x":865,"y":205,"w":295,"h":215}]'>
+          <article class="finding-item" data-view="320,250,240,220" data-caption="TV con MTV y altavoces sin limitador" data-spots='[{"x":375,"y":330,"w":115,"h":85},{"x":600,"y":225,"w":55,"h":55}]'>
             <button type="button" class="finding-trigger" aria-expanded="false">
-              <span>2. Cartelería obligatoria ausente</span>
-              <span class="finding-badge warn">Sin exponer</span>
-            </button>
-            <div class="finding-panel">
-              <div class="finding-inner">
-                <ul>
-                  <li><strong>Exterior/puerta:</strong> Sin cartel de horario de apertura y cierre, sin licencia de terraza ni plano.</li>
-                  <li><strong>Interior:</strong> Sin prohibición de venta de alcohol a menores, sin cartel de prohibición de fumar (sin máquina de tabaco), sin anuncio de hojas de reclamaciones (sí dispone de hojas físicas) y sin datos de contacto del titular.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="finding-item" data-view="320,250,240,220" data-caption="3. TV con MTV y altavoces sin limitador" data-spots='[{"x":375,"y":330,"w":115,"h":85},{"x":600,"y":225,"w":55,"h":55}]'>
-            <button type="button" class="finding-trigger" aria-expanded="false">
-              <span>3. TV con vídeos musicales sin limitador</span>
+              <span>TV con vídeos musicales sin limitador</span>
               <span class="finding-badge warn">Acústica</span>
             </button>
             <div class="finding-panel">
               <div class="finding-inner">
+                <p>Televisor sintonizado en canal musical (MTV) sin limitador ni corte de sonido, regulable a voluntad con mando a distancia.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding-item" data-no-spot="true" data-caption="PCI · Sin marcas en la fotografía (constatación documental)">
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>Protección contra incendios (PCI)</span>
+              <span class="finding-badge ok">Sin foco</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <p>No se señala ningún punto en la imagen (el pictograma visible está demasiado alto y mal ubicado para tomarlo como referencia de extintor). Ver bloque 6 para la constancia documental.</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="section-kicker">Calificación jurídica por bloques</div>
+
+          <article class="finding-item" data-no-spot="true" data-caption="Bloque 1 · Actas a los clientes (LO 4/2015)">
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>1. Actas a los clientes (LO 4/2015)</span>
+              <span class="finding-badge danger">3 actas</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
+                <ol>
+                  <li><strong>Cliente 1 — Tenencia ilícita de drogas (autoconsumo):</strong> Infracción <strong>GRAVE</strong> — Art. 36.16 LO 4/2015 (<em>601 a 30.000 €</em>). No existe cantidad mínima exenta en vía o establecimiento público (incluida terraza). Procede incautar la sustancia para su análisis oficial y acreditar la infracción.</li>
+                  <li><strong>Cliente 2 — Consumo ilícito de drogas en establecimiento público:</strong> Infracción <strong>GRAVE</strong> — Art. 36.16 LO 4/2015 (<em>601 a 30.000 €</em>). La terraza forma parte del establecimiento público. Procede incautar la sustancia y los útiles empleados.</li>
+                  <li><strong>Cliente 3 — Portar armas en lugares no habilitados (espray de defensa homologado en terraza/ambiente de ocio nocturno):</strong> Infracción <strong>GRAVE</strong> — Art. 36.10 LO 4/2015 (<em>601 a 30.000 €</em>), en relación con el art. 146.1 del Reglamento de Armas (y el art. 146.2 RA sobre establecimientos públicos y lugares de recreo o esparcimiento). Por <em>non bis in idem</em> se denuncia únicamente por la LOPSC (sin duplicar con el art. 156.i RA) y se practica la ocupación temporal preventiva del espray (art. 18 LO 4/2015).</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding-item" data-no-spot="true" data-caption="Bloque 2 · Tolerancia al consumo de drogas (titular / encargado)">
+            <button type="button" class="finding-trigger" aria-expanded="false">
+              <span>2. Tolerancia al consumo de drogas (titular / encargado)</span>
+              <span class="finding-badge danger">Grave / Muy grave</span>
+            </button>
+            <div class="finding-panel">
+              <div class="finding-inner">
                 <ul>
-                  <li>Televisor sintonizado en canal musical (MTV) a volumen bajo, pero <strong>sin limitador ni corte de sonido</strong> (regulable a voluntad con mando a distancia).</li>
-                  <li>No dispone de estudio acústico ni de auditoría acústica.</li>
+                  <li><strong>Art. 36.19 LO 4/2015 (GRAVE, 601 a 30.000 €):</strong> Tolerancia del consumo ilegal de drogas en locales o establecimientos públicos (incluidas las terrazas) o falta de diligencia para impedirlo por parte de propietarios, administradores o encargados.</li>
+                  <li><strong>Art. 52.1 Ley 14/2010 (MUY GRAVE):</strong> Permitir o tolerar actividades o acciones penalmente ilícitas o ilegales, especialmente en relación con el consumo o tráfico de drogas.</li>
+                  <li><strong>Dato clave en el acta:</strong> Es imprescindible reseñar las identificaciones y números de acta de los clientes denunciados por el art. 36.16 y describir desde dónde era visible o perceptible el consumo para que la sanción no decaiga en vía judicial.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="finding-item" data-view="40,340,460,420" data-caption="4. Actividad ejercida vs. licencia de bar" data-spots='[{"x":100,"y":440,"w":300,"h":240}]'>
+          <article class="finding-item" data-no-spot="true" data-caption="Bloque 3 · Terraza y vía pública (Ordenanza de València)">
             <button type="button" class="finding-trigger" aria-expanded="false">
-              <span>4. Actividad real vs. título habilitante</span>
-              <span class="finding-badge warn">Bar / Pub</span>
+              <span>3. Terraza y vía pública (Ordenanza València)</span>
+              <span class="finding-badge warn">Ocupación</span>
             </button>
             <div class="finding-panel">
               <div class="finding-inner">
-                <ul>
-                  <li>Resguardo de registro de entrada (hace 4 meses) por cambio de titularidad como <strong>«Bar sin ambientación musical»</strong> (aforo 70).</li>
-                  <li>Solo sirven copas y refrescos: carecen de cocina, comida y servicio de café. Apariencia de pub.</li>
-                </ul>
+                <ol>
+                  <li><strong>Sin autorización ni plano expuestos y visibles desde el exterior («lo tiene el gestor»):</strong> Infracción <strong>LEVE</strong> — Art. 294.2.c) (<em>hasta 750 €</em>).</li>
+                  <li><strong>Estufas exteriores pegadas a fachada</strong> (<em>distancia mínima obligatoria de 2 metros, art. 54.3.d</em>): Infracción <strong>GRAVE</strong> — Art. 294.3.d) (<em>hasta 1.500 €</em>).</li>
+                  <li><strong>Invasión del itinerario peatonal accesible (movilidad reducida), extensión delante de zaguán, mesa auxiliar junto a fachada y excesos de ocupación:</strong> Infracción <strong>GRAVE</strong> — Art. 294.3.e) (<em>hasta 1.500 €</em>) por exceso de ocupación. Pasa a <strong>MUY GRAVE</strong> — Art. 294.4.b) (<em>hasta 3.000 €</em>) si produce molestias graves a los transeúntes por incumplir las condiciones de la ordenanza.</li>
+                </ol>
               </div>
             </div>
           </article>
 
-          <article class="finding-item" data-no-spot="true" data-caption="5. PCI · Sin marcas en la fotografía (constatación documental)">
+          <article class="finding-item" data-no-spot="true" data-caption="Bloque 4 · Contaminación acústica (Ordenanza València)">
             <button type="button" class="finding-trigger" aria-expanded="false">
-              <span>5. Protección contra incendios (PCI)</span>
-              <span class="finding-badge ok">En regla</span>
+              <span>4. Contaminación acústica (Ordenanza València)</span>
+              <span class="finding-badge warn">Acústica</span>
             </button>
             <div class="finding-panel">
               <div class="finding-inner">
-                <p>Los extintores se encuentran bien ubicados y con el retimbrado en regla; la señalización de evacuación y las luces de emergencia funcionan correctamente. <em>No se señala ningún punto en la imagen (el pictograma visible está demasiado alto y mal ubicado para tomarlo como referencia de extintor).</em></p>
+                <ol>
+                  <li><strong>Televisor con canal musical (MTV) sin limitador ni potenciómetro en local «sin ambientación musical»:</strong> Infracción <strong>GRAVE</strong> — Art. 72.h). Deben detallarse los extremos del art. 308.2 del Decreto 143/2015 (emisión de canal musical para ambientar, ausencia de limitador y control libre con el mando).</li>
+                  <li><strong>Puertas de acceso falcadas con una cuña impidiendo su cierre automático</strong> (<em>el art. 58.1 exige puertas cerradas mediante medios mecánicos en los grupos 0, I, II, III y IV</em>): Infracción <strong>LEVE</strong> — Art. 71.n) (o <strong>GRAVE</strong> — Art. 72.a) <em>si supone incumplir condiciones del título habilitante en materia acústica</em>).</li>
+                  <li><strong>Carecer de auditoría acústica preceptiva cada 5 años</strong> (<em>art. 55</em>): Infracción <strong>LEVE</strong> — Art. 71.k).</li>
+                </ol>
               </div>
             </div>
           </article>
 
-          <article class="finding-item" data-view="180,330,300,320" data-caption="6. Aseos y accesibilidad (fondo del local)" data-spots='[{"x":265,"y":405,"w":115,"h":150}]'>
+          <article class="finding-item" data-no-spot="true" data-caption="Bloque 5 · Interior del local (Ley 14/2010, D. 143/2015 y sanitaria)">
             <button type="button" class="finding-trigger" aria-expanded="false">
-              <span>6. Aseos, higiene y accesibilidad</span>
-              <span class="finding-badge warn">Contraste</span>
+              <span>5. Interior del local (Espectáculos, RC, carteles y aseos)</span>
+              <span class="finding-badge warn">Interior</span>
             </button>
             <div class="finding-panel">
               <div class="finding-inner">
-                <ul>
-                  <li>Aseos sucios, sin papel higiénico ni jabón; urinario de caballeros cubierto con bolsa y cartel de «Estropeado».</li>
-                  <li>Acceso con <strong>3 escalones sin rampa</strong> y sin aseo adaptado (transmisión de licencia antigua).</li>
-                </ul>
+                <ol>
+                  <li><strong>Dedicación a actividad distinta de la autorizada (desnaturalización de Bar sin ambientación musical a Pub):</strong> Solo expende bebidas alcohólicas y refrescos (sin cocina, comida ni café) y usa la TV musical para ambientar. Infracción <strong>GRAVE</strong> — Art. 51.3 Ley 14/2010 (<em>motivar objetivamente conforme al art. 302.2 D. 143/2015</em>).</li>
+                  <li><strong>Utilización de medios sonoros o audiovisuales no contemplados en la licencia/declaración responsable:</strong> Infracción <strong>GRAVE</strong> — Art. 51.30 Ley 14/2010 (<em>detallando extremos del art. 308.2 D. 143/2015</em>).</li>
+                  <li><strong>No exponer la licencia o título habilitante en lugar visible:</strong> Infracción <strong>LEVE</strong> — Art. 50.8 Ley 14/2010.</li>
+                  <li><strong>Seguro de Responsabilidad Civil insuficiente y con sublímite por víctima prohibido:</strong> Para un aforo de 70 personas, el art. 60.1.c) D. 143/2015 exige 400.000 € mínimos (solo tiene 300.000 €) y el art. 60.3 prohíbe sublímites (presenta uno de 150.000 €). Infracción <strong>LEVE</strong> — Art. 50.13 Ley 14/2010 (<em>reflejando los datos exigidos en el art. 307.2 D. 143/2015</em>).</li>
+                  <li><strong>Falta de cartelería obligatoria:</strong>
+                    <ul>
+                      <li>Sin cartel de horario de apertura y cierre: LEVE — Art. 50.10 Ley 14/2010.</li>
+                      <li>Sin cartel indicativo de hojas de reclamaciones (aunque sí tenga las hojas): LEVE — Art. 50.3 Ley 14/2010 y art. 3 Decreto 77/1994.</li>
+                      <li>Sin cartel con datos de contacto del titular: LEVE — Art. 50.4 Ley 14/2010.</li>
+                      <li>Sin cartel de prohibición de venta de alcohol a menores: LEVE — Art. 50.13 Ley 14/2010 (y art. 242 D. 143/2015).</li>
+                      <li>Sin cartel de «Prohibido fumar» en la entrada (no tener máquina de tabaco no exime): LEVE — Art. 19.2.d) Ley 28/2005 y art. 4 Decreto 57/2006.</li>
+                    </ul>
+                  </li>
+                  <li><strong>Deficiencias en los aseos:</strong>
+                    <ul>
+                      <li>Falta de limpieza, papel higiénico y jabón: LEVE — Art. 50.2 Ley 14/2010.</li>
+                      <li>Urinario de caballeros inutilizado: LEVE — Art. 50.6 / 50.13 Ley 14/2010 (<em>por incumplir dotaciones higiénicas del art. 218 D. 143/2015</em>).</li>
+                    </ul>
+                  </li>
+                </ol>
+                <div class="doc-actions">
+                  <button type="button" class="ctrl" data-open-doc="./licencia.jpeg" data-doc-title="Registro de entrada · Cambio de titularidad (aforo 70)">Abrir licencia.jpeg</button>
+                  <button type="button" class="ctrl" data-open-doc="./seguroRC.jpeg" data-doc-title="Póliza RC · Capital 300.000 € / Sublímite 150.000 €">Abrir seguroRC.jpeg</button>
+                </div>
               </div>
             </div>
           </article>
 
-          <article class="finding-item" data-no-spot="true" data-caption="7. Novedades de emisora · Recuento, actas y cierre POLO">
+          <article class="finding-item" data-no-spot="true" data-caption="Bloque 6 · Extremos descriptivos para comprobación municipal">
             <button type="button" class="finding-trigger" aria-expanded="false">
-              <span>7. Novedades externas, actas y cierre</span>
-              <span class="finding-badge warn">Cierre</span>
+              <span>6. Extremos descriptivos para comprobación municipal</span>
+              <span class="finding-badge ok">Sin denuncia in situ</span>
             </button>
             <div class="finding-panel">
               <div class="finding-inner">
                 <ul>
-                  <li><strong>Delta 350:</strong> 20 personas, 8 mesas, 25 sillas, 3 sombrillas y 3 estufas (2 pegadas a fachada); ~10 m² de exceso condicionado a licencia (4 m² patio + ~6 m² banda/podotáctil).</li>
-                  <li><strong>Cobra 50:</strong> 3 actas (tenencia, consumo de drogas y portar armas en lugares no habilitados).</li>
-                  <li><strong>Cierre a POLO:</strong> recogida final y cierre de actividad fuera de horario; denuncias por ocupación, acústica e infracciones graves y leves.</li>
+                  <li><strong>Cambio de titularidad (presentado hace 4 meses):</strong> Reseñar número de registro y fecha para que el Ayuntamiento verifique si se comunicó correctamente en plazo (art. 50.1 Ley 14/2010).</li>
+                  <li><strong>3 escalones sin rampa y carencia de aseo adaptado</strong> (<em>art. 220.1 D. 143/2015</em>): Hacerlo constar objetivamente indicando que proviene de licencia antigua para que los técnicos comprueben si ha habido reformas que obliguen a adaptarlo.</li>
+                  <li><strong>Seguridad contra incendios:</strong> Extintores retimbrados, señalización y luces de emergencia conformes (hacerlo constar expresamente).</li>
                 </ul>
               </div>
             </div>
@@ -619,20 +776,25 @@
             <li><strong>Mercantil:</strong> INFRA ACTOR S.L. (CIF <code>B12345678</code>).</li>
             <li><strong>Domicilio / Tel.:</strong> C/ Joaquín Costa, nº 99, bajo izq. · <code>612345678</code>.</li>
             <li><strong>Terraza:</strong> manifiesta que toda la documentación la tiene su gestor.</li>
-            <li><strong>Título:</strong> cambio de titularidad por registro hace 4 meses (<em>Bar sin ambientación musical</em>, aforo 70).</li>
+            <li><strong>Título:</strong> registro de cambio de titularidad (<em>Bar sin ambientación musical</em>, aforo 70).</li>
           </ul>
+          <button type="button" class="doc-thumb-btn" data-open-doc="./licencia.jpeg" data-doc-title="Registro de entrada · Cambio de titularidad (aforo 70)">
+            <img src="./licencia.jpeg" alt="Resguardo de registro de entrada y cambio de titularidad" loading="lazy" />
+            <span class="doc-thumb-cap">Ampliar licencia.jpeg</span>
+          </button>
         </div>
 
         <div class="doc-box">
           <h3>Seguro de RC (Incorrecto)</h3>
           <ul>
-            <li><strong>Capital contratado:</strong> 300.000 € (insuficiente para el aforo autorizado de 70 personas).</li>
-            <li><strong>Sublímite por víctima:</strong> 150.000 €.</li>
+            <li><strong>Límite máximo:</strong> 300.000 € (insuficiente para el aforo autorizado de 70 personas; mínimo 400.000 €).</li>
+            <li><strong>Sublímite por víctima:</strong> 150.000 € (prohibido por art. 60.3 D. 143/2015).</li>
             <li><strong>Negativa inicial / cierre:</strong> reticencias a retirar la terraza y cerrar por horario; finalmente se recoge terraza y cierra actividad.</li>
           </ul>
-          <div class="ins-preview">
-            Cuando subas la imagen del seguro (p. ej. <code>seguro.jpg</code>), puedes enlazarla aquí para que el alumno visualice el capital y el sublímite.
-          </div>
+          <button type="button" class="doc-thumb-btn" data-open-doc="./seguroRC.jpeg" data-doc-title="Póliza RC · Capital 300.000 € / Sublímite 150.000 €">
+            <img src="./seguroRC.jpeg" alt="Extracto de póliza de seguro de responsabilidad civil" loading="lazy" />
+            <span class="doc-thumb-cap">Ampliar seguroRC.jpeg</span>
+          </button>
         </div>
       </section>
 
@@ -641,6 +803,18 @@
         <a class="ctrl-link" href="./resolucion_ep2_acta.html">Continuar al acta (Parte 2) →</a>
       </footer>
     </section>
+  </div>
+
+  <div id="docModal" class="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+    <div class="doc-modal-card">
+      <div class="doc-modal-head">
+        <span id="docModalTitle">Documento</span>
+        <button type="button" class="ctrl" id="btnCloseDocModal">Cerrar (ESC)</button>
+      </div>
+      <div class="doc-modal-body">
+        <img id="docModalImg" src="" alt="Vista ampliada del documento" />
+      </div>
+    </div>
   </div>
 
   <script>
@@ -696,7 +870,7 @@
         it.classList.remove('is-open');
         it.querySelector('.finding-trigger').setAttribute('aria-expanded', 'false');
       });
-      setCamera('0,0,1200,900', [], 'Plano general · Pulsa una observación o reproduce emisora', false);
+      setCamera('0,0,1200,900', [], 'Plano general · Pulsa una observación o bloque de infracciones', false);
       btnOverview.classList.add('active');
     }
 
@@ -730,6 +904,38 @@
       docsDrawer.hidden = !willShow;
       btnToggleDocs.setAttribute('aria-expanded', String(willShow));
       btnToggleDocs.classList.toggle('active', willShow);
+    });
+
+    const docModal = document.getElementById('docModal');
+    const docModalTitle = document.getElementById('docModalTitle');
+    const docModalImg = document.getElementById('docModalImg');
+    const btnCloseDocModal = document.getElementById('btnCloseDocModal');
+
+    function openDocModal(src, title) {
+      docModalImg.src = src;
+      docModalImg.alt = title || 'Documento';
+      docModalTitle.textContent = title || 'Documento';
+      docModal.hidden = false;
+    }
+
+    function closeDocModal() {
+      docModal.hidden = true;
+      docModalImg.removeAttribute('src');
+    }
+
+    document.querySelectorAll('[data-open-doc]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.stopPropagation();
+        openDocModal(el.dataset.openDoc, el.dataset.docTitle);
+      });
+    });
+
+    btnCloseDocModal.addEventListener('click', closeDocModal);
+    docModal.addEventListener('click', e => {
+      if (e.target === docModal) closeDocModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !docModal.hidden) closeDocModal();
     });
 
     const audioClips = [

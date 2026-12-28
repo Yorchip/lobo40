@@ -561,7 +561,7 @@
           <a class="ctrl-link" href="./resolucion_ep2.html">← Terraza (Parte 1)</a>
           <button type="button" class="ctrl" data-open-doc="./licencia.jpeg" data-doc-title="Registro de entrada · Cambio de titularidad (aforo 70)">Licencia / Registro</button>
           <button type="button" class="ctrl" data-open-doc="./seguroRC.jpeg" data-doc-title="Póliza RC · Capital 300.000 € / Sublímite 150.000 €">Seguro RC</button>
-          <button type="button" class="ctrl" id="btnToggleDocs" aria-expanded="false">Titular y seguro</button>
+          <button type="button" class="ctrl" id="btnToggleDocs" aria-expanded="false">Titular y lic terraza</button>
           <a class="ctrl-link accent-link" href="./resolucion_ep2_acta.html">Ir al acta (Parte 2) →</a>
         </div>
       </header>
@@ -636,14 +636,14 @@
             </div>
           </article>
 
-          <article class="finding-item" data-view="320,250,260,220" data-caption="Cartel junto a la TV · Denuncia en acta (sin foco de extintor)" data-spots='[{"x":200,"y":310,"w":95,"h":95}]'>
+          <article class="finding-item" data-view="240,240,240,220" data-caption="Cartel a la izquierda de la TV · Denuncia en acta (extintor sin foco)" data-spots='[{"x":275,"y":315,"w":95,"h":95}]'>
             <button type="button" class="finding-trigger" aria-expanded="false">
               <span>Protección contra incendios y carteles</span>
               <span class="finding-badge danger">Denuncia · [X]</span>
             </button>
             <div class="finding-panel">
               <div class="finding-inner">
-                <p>El zoom enfoca el cartel situado al lado de la TV (sin señalar un extintor como equipo operativo). <strong>Procede denuncia</strong> marcando el aspa de condiciones de sanidad y seguridad: sin extintores visibles (ocultos y de difícil acceso) y sin cartel de «Salida» reglamentario (los carteles existentes aparentan ser de adorno y no son retroluminiscentes).</p>
+                <p>El zoom enfoca el cartel situado a la izquierda de la TV (sin señalar ningún extintor como equipo operativo). <strong>Procede denuncia</strong> marcando el aspa de condiciones de sanidad y seguridad: sin extintores visibles (ocultos y de difícil acceso) y sin cartel de «Salida» reglamentario (los carteles existentes aparentan ser de adorno y no son retroluminiscentes).</p>
               </div>
             </div>
           </article>
@@ -745,6 +745,7 @@
                 <div class="doc-actions">
                   <button type="button" class="ctrl" data-open-doc="./licencia.jpeg" data-doc-title="Registro de entrada · Cambio de titularidad (aforo 70)">Abrir licencia.jpeg</button>
                   <button type="button" class="ctrl" data-open-doc="./seguroRC.jpeg" data-doc-title="Póliza RC · Capital 300.000 € / Sublímite 150.000 €">Abrir seguroRC.jpeg</button>
+                  <button type="button" class="ctrl" data-open-doc="./dniter.jpg" data-doc-title="DNI titular y carta de gestoría (trámite terraza)">Abrir dniter.jpg</button>
                 </div>
               </div>
             </div>
@@ -809,31 +810,30 @@
 
       <section id="docsDrawer" class="docs-drawer" hidden>
         <div class="doc-box">
-          <h3>Titular y documentación exhibida</h3>
+          <h3>Titular y trámite de terraza (dniter.jpg)</h3>
           <ul>
             <li><strong>Titular:</strong> JOSÉ INVENTADO GARCÍA (DNI <code>12345678-E</code>).</li>
             <li><strong>Mercantil:</strong> INFRA ACTOR S.L. (CIF <code>B12345678</code>).</li>
             <li><strong>Domicilio / Tel.:</strong> C/ Joaquín Costa, nº 99, bajo izq. · <code>612345678</code>.</li>
-            <li><strong>Terraza:</strong> manifiesta que toda la documentación la tiene su gestor.</li>
-            <li><strong>Título:</strong> registro de cambio de titularidad (<em>Bar sin ambientación musical</em>, aforo 70).</li>
+            <li><strong>Gestoría:</strong> carta indicando terraza en trámite y copia de licencia/plano en custodia.</li>
           </ul>
-          <button type="button" class="doc-thumb-btn" data-open-doc="./licencia.jpeg" data-doc-title="Registro de entrada · Cambio de titularidad (aforo 70)">
-            <img src="./licencia.jpeg" alt="Resguardo de registro de entrada y cambio de titularidad" loading="lazy" />
-            <span class="doc-thumb-cap">Ampliar licencia.jpeg</span>
+          <button type="button" class="doc-thumb-btn" data-open-doc="./dniter.jpg" data-doc-title="DNI titular y carta de gestoría (trámite terraza)">
+            <img src="./dniter.jpg" alt="DNI del titular y carta de gestoría sobre la licencia de terraza" loading="lazy" />
+            <span class="doc-thumb-cap">Ampliar dniter.jpg</span>
           </button>
         </div>
 
         <div class="doc-box">
-          <h3>Seguro de RC (Incorrecto)</h3>
+          <h3>Registro de entrada y seguro RC</h3>
           <ul>
-            <li><strong>Límite máximo:</strong> 300.000 € (insuficiente para el aforo autorizado de 70 personas; mínimo 400.000 €).</li>
+            <li><strong>Título:</strong> resguardo de cambio de titularidad (<em>Bar sin ambientación musical</em>, aforo 70).</li>
+            <li><strong>Límite máximo RC:</strong> 300.000 € (insuficiente para aforo 70; mínimo 400.000 €).</li>
             <li><strong>Sublímite por víctima:</strong> 150.000 € (prohibido por art. 60.3 D. 143/2015).</li>
-            <li><strong>Negativa inicial / cierre:</strong> reticencias a retirar la terraza y cerrar por horario; finalmente se recoge terraza y cierra actividad.</li>
           </ul>
-          <button type="button" class="doc-thumb-btn" data-open-doc="./seguroRC.jpeg" data-doc-title="Póliza RC · Capital 300.000 € / Sublímite 150.000 €">
-            <img src="./seguroRC.jpeg" alt="Extracto de póliza de seguro de responsabilidad civil" loading="lazy" />
-            <span class="doc-thumb-cap">Ampliar seguroRC.jpeg</span>
-          </button>
+          <div class="doc-actions">
+            <button type="button" class="ctrl" data-open-doc="./licencia.jpeg" data-doc-title="Registro de entrada · Cambio de titularidad (aforo 70)">Abrir licencia.jpeg</button>
+            <button type="button" class="ctrl" data-open-doc="./seguroRC.jpeg" data-doc-title="Póliza RC · Capital 300.000 € / Sublímite 150.000 €">Abrir seguroRC.jpeg</button>
+          </div>
         </div>
       </section>
 

@@ -561,7 +561,7 @@
           <a class="ctrl-link" href="./resolucion_ep2.html">← Terraza (Parte 1)</a>
           <button type="button" class="ctrl" data-open-doc="./licencia.jpeg" data-doc-title="Registro de entrada · Cambio de titularidad (aforo 70)">Licencia / Registro</button>
           <button type="button" class="ctrl" data-open-doc="./seguroRC.jpeg" data-doc-title="Póliza RC · Capital 300.000 € / Sublímite 150.000 €">Seguro RC</button>
-          <button type="button" class="ctrl" id="btnToggleDocs" aria-expanded="false">Titular y lic terraza</button>
+          <button type="button" class="ctrl" data-open-doc="./dniter.jpg" data-doc-title="DNI titular y carta de gestoría (trámite terraza)">Lic terraza y DNI</button>
           <a class="ctrl-link accent-link" href="./resolucion_ep2_acta.html">Ir al acta (Parte 2) →</a>
         </div>
       </header>
@@ -808,7 +808,7 @@
         </div>
       </div>
 
-      <section id="docsDrawer" class="docs-drawer" hidden>
+      <section id="docsDrawer" class="docs-drawer">
         <div class="doc-box">
           <h3>Titular y trámite de terraza (dniter.jpg)</h3>
           <ul>
@@ -863,8 +863,6 @@
     const dimRect = document.getElementById('dimRect');
     const activeCaption = document.getElementById('activeCaption');
     const btnOverview = document.getElementById('btnOverview');
-    const btnToggleDocs = document.getElementById('btnToggleDocs');
-    const docsDrawer = document.getElementById('docsDrawer');
     const items = [...document.querySelectorAll('.finding-item')];
 
     const VW = 1200;
@@ -937,13 +935,6 @@
     });
 
     btnOverview.addEventListener('click', showOverview);
-
-    btnToggleDocs.addEventListener('click', () => {
-      const willShow = docsDrawer.hidden;
-      docsDrawer.hidden = !willShow;
-      btnToggleDocs.setAttribute('aria-expanded', String(willShow));
-      btnToggleDocs.classList.toggle('active', willShow);
-    });
 
     const docModal = document.getElementById('docModal');
     const docModalTitle = document.getElementById('docModalTitle');

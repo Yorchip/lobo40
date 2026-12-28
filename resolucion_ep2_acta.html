@@ -1,487 +1,158 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Acta-Denuncia Terrazas · PLV-87 · resolucion_ep2_acta.html</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080d14;
-      --panel: #0f1722;
-      --panel-2: #162030;
-      --text: #e6edf5;
-      --muted: #93a6bc;
-      --accent: #38bdf8;
-      --spot: #facc15;
-      --danger: #f87171;
-      --border: #243347;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acta-Denuncia Terrazas · PLV-87 · resolucion_ep2_acta.html</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#080d14;color:#e6edf5;line-height:1.45}
+.shell{max-width:1240px;margin:16px auto;padding:0 14px 42px}
+.top-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px;background:#0f1722;border:1px solid #243347;border-radius:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button,a.btn{background:#162030;color:#e6edf5;border:1px solid #243347;border-radius:8px;padding:8px 12px;font:600 .84rem system-ui;cursor:pointer;text-decoration:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:16px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:#162030;border:1px solid #243347;border-radius:10px;padding:14px}
+h2{margin:0 0 10px;font-size:.92rem;color:#38bdf8}
+.fields,.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:block;font-size:.78rem;color:#93a6bc}
+.full{grid-column:1/-1}
+input,textarea{width:100%;background:#080d14;color:#e6edf5;border:1px solid #243347;border-radius:7px;padding:8px;font:.86rem system-ui}
+textarea{min-height:165px;resize:vertical}
+.checks{margin:10px 0}
+.checks input{width:auto;margin-right:6px}
+.note{font-size:.8rem;border:1px solid #f87171;border-radius:8px;padding:10px;margin-top:12px}
 
-    * { box-sizing: border-box; }
+/* Coordenadas en % medidas sobre la imagen 1822x2576 */
+.form-sheet{position:relative;container-type:inline-size;aspect-ratio:1822/2576;background:#fff;overflow:hidden;font-family:"Courier New",Courier,monospace;font-weight:700}
+.form-sheet>img{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute;color:#09183a;overflow:hidden;white-space:pre;font-size:1.45cqw;line-height:1.1;height:1.24%}
+.ov-check{position:absolute;width:2.14%;height:1.55%;display:flex;align-items:center;justify-content:center;color:#b91c1c;font-size:2.2cqw;line-height:1}
+.ov-check[hidden]{display:none}
+#ovCircunstancias{left:5.3%;width:92%;top:69.6%;height:21.86%;line-height:2.378cqw;white-space:pre-wrap}
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-    }
-
-    .shell {
-      max-width: 1240px;
-      margin: 16px auto;
-      padding: 0 14px 42px;
-    }
-
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 18px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px 12px 0 0;
-    }
-
-    .top-title { font-weight: 800; font-size: 1rem; }
-    .top-sub { font-size: 0.8rem; color: var(--muted); }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    button, a.btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    button:hover, a.btn:hover { border-color: var(--accent); color: var(--accent); }
-    button.primary { border-color: var(--spot); color: var(--spot); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: 16px;
-      padding: 16px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-top: 0;
-      border-radius: 0 0 12px 12px;
-    }
-
-    @media (max-width: 980px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 0.92rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .fields {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field.full { grid-column: 1 / -1; }
-
-    label { font-size: 0.76rem; color: var(--muted); }
-
-    input, textarea {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-size: 0.86rem;
-      font-family: inherit;
-    }
-
-    textarea { min-height: 165px; resize: vertical; }
-
-    .checks {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 10px;
-      margin-top: 8px;
-      font-size: 0.8rem;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 8px;
-    }
-
-    .check-item input { width: auto; margin-top: 2px; }
-
-    .note-box {
-      margin-top: 12px;
-      background: var(--bg);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-    }
-
-    .note-box strong { color: var(--danger); }
-    .note-box ol { margin: 6px 0 0; padding-left: 18px; }
-
-    /* Formulario oficial para previsualización e impresión */
-    .form-sheet {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 794 / 1123;
-      background: #fff url("./acta_terrazas.jpg") center / 100% 100% no-repeat;
-      color: #0b1938;
-      font-family: "Courier New", Courier, monospace;
-      font-weight: 700;
-      overflow: hidden;
-      border-radius: 6px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .ov {
-      position: absolute;
-      line-height: 1.1;
-      color: #09183a;
-      white-space: pre-wrap;
-      overflow: hidden;
-    }
-
-    .ov-check {
-      position: absolute;
-      font-size: 13px;
-      font-weight: 900;
-      color: #b91c1c;
-      line-height: 1;
-      transform: translate(-1px, -1px);
-    }
-
-    /* Cabecera y lugar */
-    .f-fecha { left: 6.2%; top: 20.6%; width: 18.5%; font-size: 9.8px; }
-    .f-hora { left: 26.2%; top: 20.6%; width: 12.5%; font-size: 9.8px; }
-    .f-policias { left: 40.5%; top: 20.6%; width: 29.5%; font-size: 9.4px; }
-    .f-unidad { left: 71.5%; top: 20.6%; width: 24.5%; font-size: 9.4px; }
-    .f-lugar { left: 6.2%; top: 23.8%; width: 89.5%; font-size: 9.8px; }
-
-    /* Persona denunciada (corregido 1 fila arriba respecto al envío anterior) */
-    .f-establecimiento { left: 6.2%; top: 29.4%; width: 89.5%; font-size: 9.8px; }
-    .f-titular { left: 6.2%; top: 32.8%; width: 68.5%; font-size: 9.8px; }
-    .f-cif { left: 75.8%; top: 32.8%; width: 20%; font-size: 9.8px; }
-    .f-emplazamiento { left: 6.2%; top: 36.1%; width: 66.5%; font-size: 9.8px; }
-    .f-localidad1 { left: 73.8%; top: 36.1%; width: 22%; font-size: 9.8px; }
-    .f-presencia { left: 6.2%; top: 39.4%; width: 44.5%; font-size: 9.3px; }
-    .f-dni { left: 51.8%; top: 39.4%; width: 19%; font-size: 9.3px; }
-    .f-calidad { left: 71.8%; top: 39.4%; width: 24%; font-size: 9px; line-height: 1.02; }
-    .f-domicilio { left: 6.2%; top: 42.7%; width: 61.5%; font-size: 9.3px; }
-    .f-localidad2 { left: 68.8%; top: 42.7%; width: 27%; font-size: 9.3px; }
-    .f-telefono { left: 50.8%; top: 46.0%; width: 18%; font-size: 9.3px; }
-
-    /* Casillas 1–6 (columna izquierda) */
-    .c-1 { left: 5.5%; top: 53.7%; }
-    .c-2 { left: 5.5%; top: 56.3%; }
-    .c-3 { left: 5.5%; top: 58.9%; }
-    .c-4 { left: 5.5%; top: 61.5%; }
-    .c-5 { left: 5.5%; top: 64.1%; }
-    .c-6 { left: 5.5%; top: 66.7%; }
-
-    /* Casillas 7–12 (columna derecha) */
-    .c-7  { left: 50.2%; top: 53.7%; }
-    .c-8  { left: 50.2%; top: 56.3%; }
-    .c-9  { left: 50.2%; top: 58.9%; }
-    .c-10 { left: 50.2%; top: 61.5%; }
-    .c-11 { left: 50.2%; top: 64.1%; }
-    .c-12 { left: 50.2%; top: 66.7%; }
-
-    /* Circunstancias concurrentes (por encima de las firmas) */
-    .f-circunstancias {
-      left: 5.5%;
-      top: 74.2%;
-      width: 90.2%;
-      height: 14.2%;
-      font-size: 8.3px;
-      line-height: 1.16;
-    }
-
-    @media print {
-      @page { size: A4 portrait; margin: 0; }
-      body { background: #fff; margin: 0; }
-      .shell, .top-bar, .card.editor-card { display: none !important; }
-      .grid, .card.preview-card {
-        display: block;
-        padding: 0;
-        margin: 0;
-        border: 0;
-        background: #fff;
-      }
-      .form-sheet {
-        width: 210mm;
-        height: 297mm;
-        border-radius: 0;
-        box-shadow: none;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-    }
-  </style>
+@media print{
+  @page{size:A4 portrait;margin:0}
+  :root{color-scheme:light}
+  body{background:#fff}
+  .top-bar,.editor-card,.preview-card h2{display:none!important}
+  .shell,.grid,.preview-card{display:block;max-width:none;margin:0;padding:0;border:0;background:#fff}
+  .form-sheet{width:210mm;height:296.5mm;aspect-ratio:auto;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <header class="top-bar">
-      <div>
-        <div class="top-title">ACTA-DENUNCIA TERRAZAS · PLV-87 Set-15</div>
-        <div class="top-sub">resolucion_ep2_acta.html · Rellenado automático e impresión sobre formulario</div>
-      </div>
-      <div class="actions">
-        <a class="btn" href="./interior.html">← Interior del local</a>
-        <a class="btn" href="./resolucion_ep2.html">Terraza (Parte 1)</a>
-        <button type="button" class="primary" id="btnRellenar">Rellenar acta (caso terraza)</button>
-        <button type="button" id="btnImprimir">Imprimir formulario</button>
-      </div>
-    </header>
-
-    <main class="grid">
-      <section class="card editor-card">
-        <h2>Datos y hechos denunciados</h2>
-        <div class="fields">
-          <div class="field">
-            <label for="fecha">Fecha</label>
-            <input id="fecha" type="text" />
-          </div>
-          <div class="field">
-            <label for="hora">Hora</label>
-            <input id="hora" type="text" />
-          </div>
-          <div class="field">
-            <label for="policias">Policías / Carnés</label>
-            <input id="policias" type="text" />
-          </div>
-          <div class="field">
-            <label for="unidad">Unidad</label>
-            <input id="unidad" type="text" />
-          </div>
-          <div class="field full">
-            <label for="lugar">Lugar (C/ / Av.)</label>
-            <input id="lugar" type="text" />
-          </div>
-          <div class="field full">
-            <label for="establecimiento">Nombre establecimiento</label>
-            <input id="establecimiento" type="text" />
-          </div>
-          <div class="field">
-            <label for="titular">Titular</label>
-            <input id="titular" type="text" />
-          </div>
-          <div class="field">
-            <label for="cif">CIF</label>
-            <input id="cif" type="text" />
-          </div>
-          <div class="field">
-            <label for="emplazamiento">Emplazamiento</label>
-            <input id="emplazamiento" type="text" />
-          </div>
-          <div class="field">
-            <label for="localidad">Localidad</label>
-            <input id="localidad" type="text" />
-          </div>
-          <div class="field">
-            <label for="presencia">En presencia de</label>
-            <input id="presencia" type="text" />
-          </div>
-          <div class="field">
-            <label for="dni">DNI</label>
-            <input id="dni" type="text" />
-          </div>
-          <div class="field">
-            <label for="calidad">En calidad de</label>
-            <input id="calidad" type="text" />
-          </div>
-          <div class="field">
-            <label for="telefono">Teléfono</label>
-            <input id="telefono" type="text" />
-          </div>
-          <div class="field full">
-            <label for="domicilio">Domicilio</label>
-            <input id="domicilio" type="text" />
-          </div>
-        </div>
-
-        <div class="checks" id="checksBox">
-          <label class="check-item"><input type="checkbox" data-chk="1" /> 1. Sin autorización / carecer de licencia</label>
-          <label class="check-item"><input type="checkbox" data-chk="2" /> 2. Negarse retirada temporal</label>
-          <label class="check-item"><input type="checkbox" data-chk="3" /> 3. Incumplir horario</label>
-          <label class="check-item"><input type="checkbox" data-chk="4" /> 4. Retirada con ruidos</label>
-          <label class="check-item"><input type="checkbox" data-chk="5" /> 5. Auxiliares no homologados</label>
-          <label class="check-item"><input type="checkbox" data-chk="6" /> 6. No exponer autorización</label>
-          <label class="check-item"><input type="checkbox" data-chk="7" /> 7. No señalizar pintura</label>
-          <label class="check-item"><input type="checkbox" data-chk="8" /> 8. No suprimir marcas</label>
-          <label class="check-item"><input type="checkbox" data-chk="9" /> 9. Sombrillas/toldos</label>
-          <label class="check-item"><input type="checkbox" data-chk="10" /> 10. Exceder ocupación</label>
-          <label class="check-item"><input type="checkbox" data-chk="11" /> 11. Aparatos imagen/sonido</label>
-          <label class="check-item"><input type="checkbox" data-chk="12" /> 12. Otros incumplimientos</label>
-        </div>
-
-        <div class="field full" style="margin-top: 10px;">
-          <label for="circunstancias">Circunstancias concurrentes / Descripción</label>
-          <textarea id="circunstancias"></textarea>
-        </div>
-
-        <div class="note-box">
-          <strong>[X] Condiciones de sanidad y seguridad (acta interior):</strong> ausencia de extintores visibles (existen, pero ocultos y de difícil acceso); ausencia de cartel de «Salida» reglamentario (los carteles existentes parecen de adorno y no son retroluminiscentes).
-          <ol>
-            <li>Número de personas en el interior y forma de recuento.</li>
-            <li>Clientes consumiendo y camareros sirviendo consumiciones.</li>
-            <li>Estado de iluminación interior y exterior.</li>
-            <li>Puertas de acceso y salida abiertas y falcadas con cuña, sin facilitar el desalojo.</li>
-            <li>Televisor con emisión musical en funcionamiento.</li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="card preview-card">
-        <h2>Vista previa del formulario (impresión)</h2>
-        <div class="form-sheet" id="formSheet">
-          <div class="ov f-fecha" id="ovFecha"></div>
-          <div class="ov f-hora" id="ovHora"></div>
-          <div class="ov f-policias" id="ovPolicias"></div>
-          <div class="ov f-unidad" id="ovUnidad"></div>
-          <div class="ov f-lugar" id="ovLugar"></div>
-
-          <div class="ov f-establecimiento" id="ovEstablecimiento"></div>
-          <div class="ov f-titular" id="ovTitular"></div>
-          <div class="ov f-cif" id="ovCif"></div>
-          <div class="ov f-emplazamiento" id="ovEmplazamiento"></div>
-          <div class="ov f-localidad1" id="ovLocalidad1"></div>
-          <div class="ov f-presencia" id="ovPresencia"></div>
-          <div class="ov f-dni" id="ovDni"></div>
-          <div class="ov f-calidad" id="ovCalidad"></div>
-          <div class="ov f-domicilio" id="ovDomicilio"></div>
-          <div class="ov f-localidad2" id="ovLocalidad2"></div>
-          <div class="ov f-telefono" id="ovTelefono"></div>
-
-          <span class="ov-check c-1" data-ov-chk="1" hidden>✕</span>
-          <span class="ov-check c-2" data-ov-chk="2" hidden>✕</span>
-          <span class="ov-check c-3" data-ov-chk="3" hidden>✕</span>
-          <span class="ov-check c-4" data-ov-chk="4" hidden>✕</span>
-          <span class="ov-check c-5" data-ov-chk="5" hidden>✕</span>
-          <span class="ov-check c-6" data-ov-chk="6" hidden>✕</span>
-          <span class="ov-check c-7" data-ov-chk="7" hidden>✕</span>
-          <span class="ov-check c-8" data-ov-chk="8" hidden>✕</span>
-          <span class="ov-check c-9" data-ov-chk="9" hidden>✕</span>
-          <span class="ov-check c-10" data-ov-chk="10" hidden>✕</span>
-          <span class="ov-check c-11" data-ov-chk="11" hidden>✕</span>
-          <span class="ov-check c-12" data-ov-chk="12" hidden>✕</span>
-
-          <div class="ov f-circunstancias" id="ovCircunstancias"></div>
-        </div>
-      </section>
-    </main>
+<div class="shell">
+<header class="top-bar">
+  <div><strong>ACTA-DENUNCIA TERRAZAS · PLV-87 Set-15</strong></div>
+  <div class="actions">
+    <a class="btn" href="./interior.html">← Interior del local</a>
+    <a class="btn" href="./resolucion_ep2.html">Terraza (Parte 1)</a>
+    <button type="button" id="btnRellenar">Rellenar (caso terraza)</button>
+    <button type="button" id="btnVaciar">Vaciar</button>
+    <button type="button" id="btnImprimir">Imprimir formulario</button>
   </div>
+</header>
+<main class="grid">
+<section class="card editor-card">
+  <h2>Datos y hechos denunciados</h2>
+  <div class="fields" id="fields"></div>
+  <div class="checks" id="checks"></div>
+  <label for="circunstancias">Circunstancias concurrentes / Descripción</label>
+  <textarea id="circunstancias"></textarea>
+  <div class="note">
+    <strong>[X] Condiciones de sanidad y seguridad (acta interior):</strong> ausencia de extintores visibles (existen, pero ocultos y de difícil acceso); ausencia de cartel de «Salida» reglamentario (los carteles existentes parecen de adorno y no son retroluminiscentes).
+    <ol>
+      <li>Número de personas en el interior y forma de recuento.</li>
+      <li>Clientes consumiendo y camareros sirviendo consumiciones.</li>
+      <li>Estado de iluminación interior y exterior.</li>
+      <li>Puertas de acceso y salida abiertas y falcadas con cuña, sin facilitar el desalojo.</li>
+      <li>Televisor con emisión musical en funcionamiento.</li>
+    </ol>
+  </div>
+</section>
+<section class="card preview-card">
+  <h2>Vista previa (impresión)</h2>
+  <div class="form-sheet" id="sheet"><img src="./acta_terrazas.jpg" alt="Formulario PLV-87"><div class="ov" id="ovCircunstancias"></div></div>
+</section>
+</main>
+</div>
+<script>
+// id, etiqueta, left, width, top (%), valor del caso
+const CAMPOS = [
+["fecha","Fecha",5.8,22.5,21.43,"02/12/2031"],
+["hora","Hora",30.2,10.5,21.43,"03:35"],
+["policias","Policías / Carnés",42.7,26.5,21.43,"Lobo 40 / Cobra 50"],
+["unidad","Unidad",71.3,25.7,21.43,"3.ª UDI Patraix"],
+["lugar","Lugar (C/ / Av.)",5.8,91,24.15,"C/ Joaquín Costa, 99 (confluencia Burriana)"],
+["establecimiento","Nombre establecimiento",5.8,60.5,29.58,"PUB INFRA ACTOR"],
+["titular","Titular",5.8,68.5,32.3,"JOSÉ INVENTADO GARCÍA"],
+["cif","CIF",76.4,20.6,32.3,"B12345678"],
+["emplazamiento","Emplazamiento",5.8,65.5,34.94,"C/ Joaquín Costa, 99, bajo izq."],
+["localidad","Localidad",73.3,23.7,34.94,"València"],
+["presencia","En presencia de",5.8,43.5,37.66,"JOSÉ INVENTADO GARCÍA"],
+["dni","DNI",51.4,20,37.66,"12345678-E"],
+["calidad","En calidad de",73.3,24,37.66,"Titular / Administrador"],
+["domicilio","Domicilio",5.8,59.5,40.37,"C/ Joaquín Costa, 99, bajo izq."],
+["localidad2","Localidad del domicilio",67.3,29.7,40.37,"València"],
+["padre","Nombre del padre",5.8,18.8,43.09,""],
+["madre","Nombre de la madre",26.4,20.8,43.09,""],
+["telefono","Teléfono",48.9,16.6,43.09,"612345678"],
+["email","Correo electrónico",67.3,29.7,43.09,""]
+];
+const CASILLAS = ["Sin autorización","Negarse a retirada temporal","Incumplir horario","Retirada con ruidos","Auxiliares no homologados","No exponer autorización","No señalizar con pintura","No suprimir marcas","Sombrillas/toldos","Exceder ocupación","Aparatos imagen/sonido","Otros incumplimientos"];
+const TOPS = [49.65,52.33,55.01,57.76,60.52,63.28];
+const MARCADAS = [1,2,3,6,7,10,12];
+const TEXTO = [
+"Se observa terraza instalada a las 03:35 h, excediendo el horario (en más de una hora de su horario general de cierre del Art. 45 (enero-febrero: 8:00 a 0:30 h)).",
+"No se aprecian autorización ni plano visibles en puerta (Art. 294.2.c) ni marcas de pintura delimitando la terraza.",
+"Ocupación sobre fachada/zaguán (Art. 57), invasión del pavimento podotáctil (Movilidad/Ocupación), mesa pegada a fachada sin respetar banda libre y estufas exteriores encendidas (Art. 54).",
+"Se desconoce si tiene Licencia para montar terraza (preguntada por ella alega que la tiene el gestor); se marca por tanto también carecer de licencia.",
+"El exceso de terraza, en caso de poseerla, sería de 10 m2 consistentes en 6 m2 por la parte que invade itinerario peatonal y pegado a fachada y 4 m2 por el lado que invade acceso a viviendas frente a zaguán.",
+"Tras ser advertido, en primera instancia no quiere retirarla, pero finalmente accede."
+].join(" ");
 
-  <script>
-    const TEXTO_TERRAZA = [
-      "Se observa terraza instalada a las 03:35 h, excediendo el horario (en más de una hora de su horario general de cierre del Art. 45 (enero-febrero: 8:00 a 0:30 h)).",
-      "No se aprecian autorización ni plano visibles en puerta (Art. 294.2.c) ni marcas de pintura delimitando la terraza.",
-      "Ocupación sobre fachada/zaguán (Art. 57), invasión del pavimento podotáctil (Movilidad/Ocupación), mesa pegada a fachada sin respetar banda libre y estufas exteriores encendidas (Art. 54).",
-      "Se desconoce si tiene Licencia para montar terraza (preguntada por ella alega que la tiene el gestor); se marca por tanto también carecer de licencia.",
-      "El exceso de terraza, en caso de poseerla, sería de 10 m2 consistentes en 6 m2 por la parte que invade itinerario peatonal y pegado a fachada y 4 m2 por el lado que invade acceso a viviendas frente a zaguán.",
-      "Tras ser advertido, en primera instancia no quiere retirarla, pero finalmente accede."
-    ].join(" ");
+const $ = id => document.getElementById(id);
+const cap = s => "ov" + s[0].toUpperCase() + s.slice(1);
 
-    const $ = id => document.getElementById(id);
+CAMPOS.forEach(([id,label,l,w,t]) => {
+  $("fields").insertAdjacentHTML("beforeend", `<div class="${w>55?"full":""}"><label for="${id}">${label}</label><input id="${id}"></div>`);
+  $("sheet").insertAdjacentHTML("beforeend", `<div class="ov" id="${cap(id)}" style="left:${l}%;width:${w}%;top:${t}%"></div>`);
+});
+CASILLAS.forEach((txt,i) => {
+  $("checks").insertAdjacentHTML("beforeend", `<label><input type="checkbox" id="c${i+1}">${i+1}. ${txt}</label>`);
+  $("sheet").insertAdjacentHTML("beforeend", `<span class="ov-check" id="m${i+1}" style="left:${i<6?6.42:52.63}%;top:${TOPS[i%6]}%" hidden>✕</span>`);
+});
 
-    function syncPreview() {
-      $("ovFecha").textContent = $("fecha").value;
-      $("ovHora").textContent = $("hora").value;
-      $("ovPolicias").textContent = $("policias").value;
-      $("ovUnidad").textContent = $("unidad").value;
-      $("ovLugar").textContent = $("lugar").value;
-      $("ovEstablecimiento").textContent = $("establecimiento").value;
-      $("ovTitular").textContent = $("titular").value;
-      $("ovCif").textContent = $("cif").value;
-      $("ovEmplazamiento").textContent = $("emplazamiento").value;
-      $("ovLocalidad1").textContent = $("localidad").value;
-      $("ovPresencia").textContent = $("presencia").value;
-      $("ovDni").textContent = $("dni").value;
-      $("ovCalidad").textContent = $("calidad").value;
-      $("ovDomicilio").textContent = $("domicilio").value;
-      $("ovLocalidad2").textContent = $("localidad").value;
-      $("ovTelefono").textContent = $("telefono").value;
-      $("ovCircunstancias").textContent = $("circunstancias").value;
-
-      document.querySelectorAll("[data-chk]").forEach(cb => {
-        const mark = document.querySelector(`[data-ov-chk="${cb.dataset.chk}"]`);
-        if (mark) mark.hidden = !cb.checked;
-      });
+// Escribe en el formulario y reduce la letra si el texto no cabe
+function sync() {
+  [...CAMPOS.map(c => c[0]), "circunstancias"].forEach(id => {
+    const el = $(cap(id));
+    el.textContent = $(id).value;
+    let t = 1.45;
+    el.style.fontSize = "";
+    while (t > 0.8 && (el.scrollWidth > el.clientWidth || (id === "circunstancias" && el.scrollHeight > el.clientHeight))) {
+      t -= 0.05;
+      el.style.fontSize = t + "cqw";
     }
+  });
+  CASILLAS.forEach((_,i) => $("m"+(i+1)).hidden = !$("c"+(i+1)).checked);
+}
 
-    function rellenarActa() {
-      $("fecha").value = "02/12/2031";
-      $("hora").value = "03:35";
-      $("policias").value = "Lobo 40 / Cobra 50";
-      $("unidad").value = "3.ª UDI Patraix";
-      $("lugar").value = "C/ Joaquín Costa, 99 (confluencia Burriana)";
-      $("establecimiento").value = "PUB INFRA ACTOR";
-      $("titular").value = "JOSÉ INVENTADO GARCÍA";
-      $("cif").value = "B12345678";
-      $("emplazamiento").value = "C/ Joaquín Costa, 99, bajo izq.";
-      $("localidad").value = "València";
-      $("presencia").value = "JOSÉ INVENTADO GARCÍA";
-      $("dni").value = "12345678-E";
-      $("calidad").value = "Titular / Administrador";
-      $("telefono").value = "612345678";
-      $("domicilio").value = "C/ Joaquín Costa, 99, bajo izq.";
+function rellenar(vacio) {
+  CAMPOS.forEach(c => $(c[0]).value = vacio ? "" : c[5]);
+  CASILLAS.forEach((_,i) => $("c"+(i+1)).checked = !vacio && MARCADAS.includes(i+1));
+  $("circunstancias").value = vacio ? "" : TEXTO;
+  sync();
+}
 
-      const marcar = new Set(["1", "2", "3", "6", "7", "10", "12"]);
-      document.querySelectorAll("[data-chk]").forEach(cb => {
-        cb.checked = marcar.has(cb.dataset.chk);
-      });
-
-      $("circunstancias").value = TEXTO_TERRAZA;
-      syncPreview();
-    }
-
-    document.querySelectorAll("input, textarea").forEach(el => {
-      el.addEventListener("input", syncPreview);
-      el.addEventListener("change", syncPreview);
-    });
-
-    $("btnRellenar").addEventListener("click", rellenarActa);
-    $("btnImprimir").addEventListener("click", () => {
-      syncPreview();
-      window.print();
-    });
-
-    rellenarActa();
-  </script>
+document.querySelector(".editor-card").addEventListener("input", sync);
+$("btnRellenar").addEventListener("click", () => rellenar(false));
+$("btnVaciar").addEventListener("click", () => { if (confirm("¿Vaciar todos los campos?")) rellenar(true); });
+$("btnImprimir").addEventListener("click", () => { sync(); window.print(); });
+rellenar(false);
+</script>
 </body>
 </html>
